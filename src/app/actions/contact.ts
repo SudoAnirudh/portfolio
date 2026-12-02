@@ -9,13 +9,13 @@ import { escapeHTML } from '@/utils/escape';
 const MY_EMAIL = portfolioData.personal.email;
 
 export async function submitContactForm(formData: { name: string; email: string; message: string; subject?: string }) {
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = process.env.RESEND_API_KEY?.trim();
     if (!apiKey || apiKey === 're_dummy_key_to_prevent_crash') {
         console.error('Resend Error: RESEND_API_KEY is not configured.');
-        return { success: false, error: 'Email service is not configured. Please email directly.' };
+        return { success: false, error: 'Email service is not configured (missing RESEND_API_KEY). Please email directly.' };
     }
 
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
+    const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim() || 'onboarding@resend.dev';
     const resend = new Resend(apiKey);
 
     // SECURITY: Ensure input types are strictly strings to prevent TypeErrors from malicious payloads
@@ -51,9 +51,9 @@ export async function submitContactForm(formData: { name: string; email: string;
     const safeSubject = escapeHTML(subject);
 
     try {
-        // 1. Send notification to YOU (the portfolio owner)
-        const { error: ownerError } = await resend.emails.send({
-            from: fromEmail,
+        let activeFrom = configuredFrom;
+
+        const ownerPayload = {
             to: MY_EMAIL,
             subject: subject ? `[Portfolio] ${subject} - from ${name}` : `New Portfolio Message from ${name}`,
             replyTo: email,
@@ -65,19 +65,41 @@ export async function submitContactForm(formData: { name: string; email: string;
                 <p><strong>Message:</strong></p>
                 <p>${safeMessage.replace(/\n/g, '<br>')}</p>
             `,
+        };
+
+        // 1. Send notification to YOU (the portfolio owner)
+        let { error: ownerError } = await resend.emails.send({
+            from: activeFrom,
+            ...ownerPayload,
         });
+
+        // If a custom RESEND_FROM_EMAIL is unverified/rejected, fall back to onboarding@resend.dev
+        if (ownerError && activeFrom !== 'onboarding@resend.dev') {
+            console.warn('Resend custom FROM failed, retrying with onboarding@resend.dev:', ownerError);
+            activeFrom = 'onboarding@resend.dev';
+            const fallbackResult = await resend.emails.send({
+                from: activeFrom,
+                ...ownerPayload,
+            });
+            ownerError = fallbackResult.error;
+        }
 
         if (ownerError) {
             console.error('Resend Owner Notification Error:', ownerError);
-            return { success: false, error: 'Failed to send message. Please try again or email directly.' };
+            return {
+                success: false,
+                error: ownerError.message
+                    ? `Failed to send message (${ownerError.message}). Please email directly.`
+                    : 'Failed to send message. Please try again or email directly.',
+            };
         }
 
-        // 2. Send auto-reply to the SENDER only if a custom verified domain is configured,
+        // 2. Send auto-reply to the SENDER only if a custom verified domain succeeded,
         // or if the sender is the owner's own verified email (onboarding@resend.dev restriction).
-        const hasVerifiedDomain = !fromEmail.endsWith('@resend.dev');
+        const hasVerifiedDomain = !activeFrom.endsWith('@resend.dev');
         if (hasVerifiedDomain || email.toLowerCase() === MY_EMAIL.toLowerCase()) {
             const { error: replyError } = await resend.emails.send({
-                from: fromEmail,
+                from: activeFrom,
                 to: email,
                 subject: `Thanks for reaching out, ${name}!`,
                 html: `
