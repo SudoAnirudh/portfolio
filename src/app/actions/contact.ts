@@ -9,13 +9,13 @@ import { escapeHTML } from '@/utils/escape';
 const MY_EMAIL = portfolioData.personal.email;
 
 export async function submitContactForm(formData: { name: string; email: string; message: string; subject?: string }) {
-    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const apiKey = process.env.RESEND_API_KEY?.trim().replace(/^["']|["']$/g, '');
     if (!apiKey || apiKey === 're_dummy_key_to_prevent_crash') {
         console.error('Resend Error: RESEND_API_KEY is not configured.');
         return { success: false, error: 'Email service is not configured (missing RESEND_API_KEY). Please email directly.' };
     }
 
-    const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim() || 'onboarding@resend.dev';
+    const configuredFrom = process.env.RESEND_FROM_EMAIL?.trim().replace(/^["']|["']$/g, '') || 'onboarding@resend.dev';
     const resend = new Resend(apiKey);
 
     // SECURITY: Ensure input types are strictly strings to prevent TypeErrors from malicious payloads
