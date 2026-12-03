@@ -3,6 +3,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, FileText, Send, Sparkles, Snowflake } from "lucide-react";
 import NeoStarburst from "./NeoStarburst";
+import { SnowCapEdge, NeoSnowman, NeoFrostCrystal, NeoWinterPines } from "./WinterArt";
 
 interface NeoBottomBentoProps {
   onOpenResume: () => void;
@@ -25,9 +26,10 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
         <div
           className={`md:col-span-3 ${
             isWinter ? "bg-[#38BDF8]" : "bg-[#FF7A9E]"
-          } p-5 sm:p-6 flex md:flex-col items-center justify-between md:justify-center border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] select-none transition-colors`}
+          } p-5 sm:p-6 flex md:flex-col items-center justify-between md:justify-center border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] select-none transition-colors relative overflow-hidden`}
         >
-          <div className="flex md:flex-col items-center gap-2">
+          {isWinter && <SnowCapEdge className="hidden md:block absolute top-0 left-0 right-0 z-10" />}
+          <div className="flex md:flex-col items-center gap-2 z-10">
             <span className="font-display text-xl sm:text-2xl font-black uppercase text-[#0D0D0D] tracking-tight md:[writing-mode:vertical-lr] md:rotate-180">
               EXPERIENCE
             </span>
@@ -35,6 +37,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
               <ArrowRight className="w-4 h-4 stroke-[3] md:rotate-90" />
             </div>
           </div>
+          {isWinter && (
+            <div className="hidden md:block absolute bottom-2 left-1/2 -translate-x-1/2 w-24 z-10">
+              <NeoWinterPines className="w-full h-auto" />
+            </div>
+          )}
         </div>
 
         {/* Middle Timeline Block */}
@@ -42,7 +49,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
           <div className="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#0D0D0D]">
             {/* Experience Item 1: MindMatrix */}
             <div className="relative">
-              <span className="absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#0D0D0D] rounded-full border-2 border-white ring-2 ring-[#0D0D0D]" />
+              <span
+                className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
+                  isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
+                } border-2 border-[#0D0D0D] ring-2 ring-white`}
+              />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-baseline gap-2">
                   <h4 className="font-display text-sm sm:text-base font-black uppercase text-[#0D0D0D] tracking-tight">
@@ -64,7 +75,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
 
             {/* Experience Item 2: HeproAI */}
             <div className="relative">
-              <span className="absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#0D0D0D] rounded-full border-2 border-white ring-2 ring-[#0D0D0D]" />
+              <span
+                className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
+                  isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
+                } border-2 border-[#0D0D0D] ring-2 ring-white`}
+              />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-baseline gap-2">
                   <h4 className="font-display text-sm sm:text-base font-black uppercase text-[#0D0D0D] tracking-tight">
@@ -86,7 +101,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
 
             {/* Experience Item 3: SIT Mangalore Education */}
             <div className="relative">
-              <span className="absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#0D0D0D] rounded-full border-2 border-white ring-2 ring-[#0D0D0D]" />
+              <span
+                className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
+                  isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
+                } border-2 border-[#0D0D0D] ring-2 ring-white`}
+              />
               <div className="space-y-1">
                 <div className="flex flex-wrap items-baseline gap-2">
                   <h4 className="font-display text-sm sm:text-base font-black uppercase text-[#0D0D0D] tracking-tight">
@@ -134,10 +153,12 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
       <div
         className={`lg:col-span-4 ${
           isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#6D4AFF] graph-paper-purple"
-        } p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden text-white min-h-[340px] transition-colors`}
+        } p-6 sm:p-10 pt-8 sm:pt-10 flex flex-col justify-between relative overflow-hidden text-white min-h-[340px] transition-colors`}
       >
+        {isWinter && <SnowCapEdge className="absolute top-0 left-0 right-0 z-10" />}
+
         {/* Top Header Tag */}
-        <div className="flex items-center gap-1.5 text-white/80 font-mono text-xs uppercase font-bold tracking-widest">
+        <div className="flex items-center gap-1.5 text-white/80 font-mono text-xs uppercase font-bold tracking-widest z-10">
           {isWinter ? (
             <Snowflake className="w-4 h-4 text-[#38BDF8]" />
           ) : (
@@ -170,15 +191,17 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
           </div>
         </div>
 
-        {/* Neo-Brutalist Starburst Sticker in bottom-right corner */}
-        <div className="absolute -bottom-4 -right-4 sm:-bottom-5 sm:-right-5 z-0">
-          <NeoStarburst
-            size={110}
-            color={isWinter ? "#38BDF8" : "#FF7A9E"}
-            borderColor="#0D0D0D"
-            borderWidth={3}
-          />
-        </div>
+        {/* Bottom-right Winter Mascot + Ice Crystal OR Classic Starburst */}
+        {isWinter ? (
+          <div className="absolute -bottom-2 right-2 z-0 flex items-end gap-1">
+            <NeoSnowman size={66} className="translate-y-1" />
+            <NeoFrostCrystal size={90} color="#38BDF8" className="translate-x-3 translate-y-3" />
+          </div>
+        ) : (
+          <div className="absolute -bottom-4 -right-4 sm:-bottom-5 sm:-right-5 z-0">
+            <NeoStarburst size={110} color="#FF7A9E" borderColor="#0D0D0D" borderWidth={3} />
+          </div>
+        )}
       </div>
     </section>
   );
