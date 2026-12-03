@@ -59,6 +59,13 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
     })
   };
 
+  const certCards = [
+    { issuer: "IBM CERTIFIED", title: "Deep Learning With TensorFlow", badge: "check" as const },
+    { issuer: "GOOGLE CLOUD", title: "Introduction to Generative AI", badge: "check" as const },
+    { issuer: "CERTIPORT, PEARSON", title: "Artificial Intelligence Certified", badge: "check" as const },
+    { issuer: "RESEARCH PUBLICATION", title: "Quantized Edge AI Cattle Diagnostics", badge: "jetir" as const },
+  ];
+
   return (
     <section className="w-full bg-white grid grid-cols-1 lg:grid-cols-12 border-b-[2.5px] border-[#0D0D0D]">
       {/* Left Column (65% width): FEATURED PROJECTS */}
@@ -151,7 +158,6 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                         </span>
                       </div>
                     )}
-                    {/* Corner Tag */}
                     <div
                       className={`absolute top-2.5 left-2.5 ${
                         isWinter ? "bg-[#1D4ED8]" : "bg-[#6D4AFF]"
@@ -186,7 +192,7 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                     ))}
                   </div>
 
-                  {/* Action Buttons: VIEW DETAILS & Links */}
+                  {/* Action Buttons */}
                   <div className="flex flex-wrap items-center gap-2.5 pt-3">
                     <motion.button
                       whileHover={{ x: -1, y: -1 }}
@@ -275,87 +281,44 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
             )}
           </div>
 
-          {/* Vertical Stack of Cards */}
+          {/* Vertical Stack of Cards with Staggered Reveal */}
           <div className="space-y-3 pt-1">
-            <motion.div
-              whileHover={{ y: -2 }}
-              onClick={onOpenCertifications}
-              className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className={`font-mono text-[10px] font-bold ${
-                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
-                  } uppercase`}
-                >
-                  IBM CERTIFIED
-                </span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              </div>
-              <h4 className="font-display text-sm font-bold uppercase text-[#0D0D0D] mt-1">
-                Deep Learning With TensorFlow
-              </h4>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -2 }}
-              onClick={onOpenCertifications}
-              className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className={`font-mono text-[10px] font-bold ${
-                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
-                  } uppercase`}
-                >
-                  GOOGLE CLOUD
-                </span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              </div>
-              <h4 className="font-display text-sm font-bold uppercase text-[#0D0D0D] mt-1">
-                Introduction to Generative AI
-              </h4>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -2 }}
-              onClick={onOpenCertifications}
-              className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className={`font-mono text-[10px] font-bold ${
-                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
-                  } uppercase`}
-                >
-                  CERTIPORT, PEARSON
-                </span>
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              </div>
-              <h4 className="font-display text-sm font-bold uppercase text-[#0D0D0D] mt-1">
-                Artificial Intelligence Certified
-              </h4>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -2 }}
-              onClick={onOpenCertifications}
-              className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
-            >
-              <div className="flex items-center justify-between">
-                <span
-                  className={`font-mono text-[10px] font-bold ${
-                    isWinter ? "text-[#0369A1]" : "text-[#FF7A9E]"
-                  } uppercase`}
-                >
-                  RESEARCH PUBLICATION
-                </span>
-                <span className="text-[9px] bg-black text-white font-mono px-1">JETIR 2025</span>
-              </div>
-              <h4 className="font-display text-sm font-bold uppercase text-[#0D0D0D] mt-1">
-                Quantized Edge AI Cattle Diagnostics
-              </h4>
-            </motion.div>
+            {certCards.map((card, idx) => (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, x: 16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: idx * 0.06, type: "spring", stiffness: 220, damping: 20 }}
+                whileHover={{ y: -2, x: -1 }}
+                onClick={onOpenCertifications}
+                className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`font-mono text-[10px] font-bold ${
+                      card.badge === "jetir"
+                        ? isWinter
+                          ? "text-[#0369A1]"
+                          : "text-[#FF7A9E]"
+                        : isWinter
+                        ? "text-[#1D4ED8]"
+                        : "text-[#6D4AFF]"
+                    } uppercase`}
+                  >
+                    {card.issuer}
+                  </span>
+                  {card.badge === "check" ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  ) : (
+                    <span className="text-[9px] bg-black text-white font-mono px-1">JETIR 2025</span>
+                  )}
+                </div>
+                <h4 className="font-display text-sm font-bold uppercase text-[#0D0D0D] mt-1">
+                  {card.title}
+                </h4>
+              </motion.div>
+            ))}
           </div>
         </div>
 
