@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, Code2, Snowflake, Sun } from "lucide-react";
 
 interface NeoNavbarProps {
@@ -25,6 +25,12 @@ export const NeoNavbar: React.FC<NeoNavbarProps> = ({
   onToggleSnow,
 }) => {
   const isWinter = theme === "winter";
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <header className="w-full bg-white border-b-[2.5px] border-[#0D0D0D] sticky top-0 z-40">
@@ -129,8 +135,8 @@ export const NeoNavbar: React.FC<NeoNavbarProps> = ({
               whileHover={{ x: -1, y: -1 }}
               whileTap={{ x: 1, y: 1 }}
               onClick={onToggleSnow}
-              aria-label={snowEnabled ? "Pause pixel snowfall" : "Resume pixel snowfall"}
-              title={snowEnabled ? "Pixel Snow: ON" : "Pixel Snow: OFF"}
+              aria-label={snowEnabled ? "Pause frost cursor trail" : "Resume frost cursor trail"}
+              title={snowEnabled ? "Frost Effects: ON" : "Frost Effects: OFF"}
               className={`font-mono font-bold text-[11px] uppercase px-2 py-1.5 sm:py-2 border-[2.2px] border-[#0D0D0D] shadow-[2px_2px_0px_0px_#0D0D0D] cursor-pointer transition-colors ${
                 snowEnabled
                   ? "bg-[#0F172A] text-[#38BDF8]"
@@ -154,6 +160,12 @@ export const NeoNavbar: React.FC<NeoNavbarProps> = ({
           </motion.button>
         </div>
       </div>
+
+      {/* Scroll-Driven Reading Progress Bar */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0%" }}
+        className={`h-[3px] w-full ${isWinter ? "bg-[#38BDF8]" : "bg-[#B5E635]"}`}
+      />
     </header>
   );
 };
