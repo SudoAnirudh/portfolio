@@ -1,24 +1,32 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, FileText, Send, Sparkles } from "lucide-react";
+import { ArrowRight, FileText, Send, Sparkles, Snowflake } from "lucide-react";
 import NeoStarburst from "./NeoStarburst";
 
 interface NeoBottomBentoProps {
   onOpenResume: () => void;
   onOpenContact: () => void;
+  theme: "winter" | "classic";
 }
 
 export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
   onOpenResume,
   onOpenContact,
+  theme,
 }) => {
+  const isWinter = theme === "winter";
+
   return (
     <section id="experience" className="w-full bg-white grid grid-cols-1 lg:grid-cols-12 relative overflow-hidden">
       {/* Left Experience Rail + Middle Timeline (Combined 8 Cols) */}
       <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-12 border-b-[2.5px] lg:border-b-0 lg:border-r-[2.5px] border-[#0D0D0D]">
-        {/* Pink Left Rail: EXPERIENCE → */}
-        <div className="md:col-span-3 bg-[#FF7A9E] p-5 sm:p-6 flex md:flex-col items-center justify-between md:justify-center border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] select-none">
+        {/* Left Rail: EXPERIENCE → */}
+        <div
+          className={`md:col-span-3 ${
+            isWinter ? "bg-[#38BDF8]" : "bg-[#FF7A9E]"
+          } p-5 sm:p-6 flex md:flex-col items-center justify-between md:justify-center border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] select-none transition-colors`}
+        >
           <div className="flex md:flex-col items-center gap-2">
             <span className="font-display text-xl sm:text-2xl font-black uppercase text-[#0D0D0D] tracking-tight md:[writing-mode:vertical-lr] md:rotate-180">
               EXPERIENCE
@@ -41,7 +49,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                     ANDROID APP DEV INTERN (GENAI) • MINDMATRIX
                   </h4>
                 </div>
-                <div className="font-mono text-[11px] font-bold text-[#6D4AFF] uppercase">
+                <div
+                  className={`font-mono text-[11px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   FEB 2026 – MAY 2026
                 </div>
                 <p className="font-mono text-xs text-zinc-700 leading-relaxed font-medium pt-1">
@@ -59,7 +71,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                     AI/ML INTERN • HEPROAI
                   </h4>
                 </div>
-                <div className="font-mono text-[11px] font-bold text-[#6D4AFF] uppercase">
+                <div
+                  className={`font-mono text-[11px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   JAN 2026 – MAR 2026
                 </div>
                 <p className="font-mono text-xs text-zinc-700 leading-relaxed font-medium pt-1">
@@ -76,11 +92,19 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                   <h4 className="font-display text-sm sm:text-base font-black uppercase text-[#0D0D0D] tracking-tight">
                     B.E. ARTIFICIAL INTELLIGENCE &amp; ML • SIT MANGALORE
                   </h4>
-                  <span className="bg-[#B5E635] text-black border border-black px-1.5 py-0.2 font-mono text-[10px] font-bold">
+                  <span
+                    className={`${
+                      isWinter ? "bg-[#BAE6FD]" : "bg-[#B5E635]"
+                    } text-black border border-black px-1.5 py-0.2 font-mono text-[10px] font-bold`}
+                  >
                     CGPA: 7.77
                   </span>
                 </div>
-                <div className="font-mono text-[11px] font-bold text-[#6D4AFF] uppercase">
+                <div
+                  className={`font-mono text-[11px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   2022 – 2026
                 </div>
                 <p className="font-mono text-xs text-zinc-700 leading-relaxed font-medium pt-1">
@@ -106,11 +130,19 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
         </div>
       </div>
 
-      {/* Right Column (4 Cols): Purple Grid CTA + Pink Starburst */}
-      <div className="lg:col-span-4 bg-[#6D4AFF] p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden graph-paper-purple text-white min-h-[340px]">
+      {/* Right Column (4 Cols): Alpine Midnight (Winter) or Purple Grid (Classic) CTA */}
+      <div
+        className={`lg:col-span-4 ${
+          isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#6D4AFF] graph-paper-purple"
+        } p-6 sm:p-10 flex flex-col justify-between relative overflow-hidden text-white min-h-[340px] transition-colors`}
+      >
         {/* Top Header Tag */}
         <div className="flex items-center gap-1.5 text-white/80 font-mono text-xs uppercase font-bold tracking-widest">
-          <Sparkles className="w-4 h-4 text-[#B5E635]" />
+          {isWinter ? (
+            <Snowflake className="w-4 h-4 text-[#38BDF8]" />
+          ) : (
+            <Sparkles className="w-4 h-4 text-[#B5E635]" />
+          )}
           <span>OPEN FOR HIGH-IMPACT ROLES</span>
         </div>
 
@@ -126,7 +158,11 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
               whileHover={{ x: -1, y: -1 }}
               whileTap={{ x: 2, y: 2 }}
               onClick={onOpenContact}
-              className="bg-white hover:bg-zinc-100 text-[#0D0D0D] font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-2 cursor-pointer transition-all"
+              className={`${
+                isWinter
+                  ? "bg-[#38BDF8] hover:bg-[#7DD3FC]"
+                  : "bg-white hover:bg-zinc-100"
+              } text-[#0D0D0D] font-mono font-bold text-xs sm:text-sm uppercase tracking-wider px-5 py-3 border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-2 cursor-pointer transition-all`}
             >
               <span>GET IN TOUCH</span>
               <Send className="w-4 h-4 stroke-[2.5]" />
@@ -134,9 +170,14 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
           </div>
         </div>
 
-        {/* Pink Neo-Brutalist Starburst Sticker in bottom-right corner */}
+        {/* Neo-Brutalist Starburst Sticker in bottom-right corner */}
         <div className="absolute -bottom-4 -right-4 sm:-bottom-5 sm:-right-5 z-0">
-          <NeoStarburst size={110} color="#FF7A9E" borderColor="#0D0D0D" borderWidth={3} />
+          <NeoStarburst
+            size={110}
+            color={isWinter ? "#38BDF8" : "#FF7A9E"}
+            borderColor="#0D0D0D"
+            borderWidth={3}
+          />
         </div>
       </div>
     </section>
