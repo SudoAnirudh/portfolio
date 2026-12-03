@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Snowflake } from "lucide-react";
 
 interface NeoSkillsStripProps {
   onOpenSkills: (initialSkill?: string) => void;
@@ -133,11 +133,12 @@ export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
         onClick={() => onOpenSkills()}
         className={`${
           isWinter ? "bg-[#1D4ED8]" : "bg-[#6D4AFF]"
-        } text-white p-5 sm:p-6 flex items-center justify-between gap-3 shrink-0 md:w-56 border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] cursor-pointer group select-none transition-colors`}
+        } text-white p-5 sm:p-6 flex items-center justify-between gap-3 shrink-0 md:w-56 border-b-[2.5px] md:border-b-0 md:border-r-[2.5px] border-[#0D0D0D] cursor-pointer group select-none transition-colors relative`}
       >
         <div className="flex flex-col text-left">
-          <span className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight">
-            SKILLS
+          <span className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight flex items-center gap-1.5">
+            <span>SKILLS</span>
+            {isWinter && <Snowflake className="w-4 h-4 text-[#7DD3FC]" />}
           </span>
           <span className="font-mono text-[10px] text-white/80 uppercase font-medium">
             46 TECH ASSETS
@@ -159,8 +160,16 @@ export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
             key={index}
             whileHover={{ y: -3, backgroundColor: isWinter ? "#E0F2FE" : "#FAF9F6" }}
             onClick={() => onOpenSkills(skill.name)}
-            className="py-5 px-3 sm:py-6 bg-white flex flex-col items-center justify-center text-center gap-2 cursor-pointer group transition-all select-none hover:shadow-[inset_0_-4px_0_0_#0D0D0D]"
+            className="relative py-5 px-3 sm:py-6 bg-white flex flex-col items-center justify-center text-center gap-2 cursor-pointer group transition-all select-none hover:shadow-[inset_0_-4px_0_0_#0D0D0D]"
           >
+            {isWinter && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-2 text-[10px] font-mono font-bold text-[#38BDF8] group-hover:text-[#1D4ED8] transition-colors"
+              >
+                ❄
+              </span>
+            )}
             <div className="group-hover:scale-110 transition-transform drop-shadow-[2px_2px_0px_rgba(13,13,13,0.3)]">
               {skill.icon}
             </div>
