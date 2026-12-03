@@ -10,14 +10,16 @@ interface NeoMiddleBentoProps {
   onOpenProjectModal: (project: Project) => void;
   onOpenAllProjects: () => void;
   onOpenCertifications: () => void;
+  theme: "winter" | "classic";
 }
 
 export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
   onOpenProjectModal,
   onOpenAllProjects,
   onOpenCertifications,
+  theme,
 }) => {
-  // Featured projects for the carousel
+  const isWinter = theme === "winter";
   const featuredProjects = portfolioData.projects.filter(p => p.featured);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<number>(0);
@@ -87,7 +89,11 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                   whileTap={{ scale: 0.95 }}
                   onClick={handlePrev}
                   aria-label="Previous Project"
-                  className="w-8 h-8 bg-[#FF7A9E] hover:bg-pink-400 text-[#0D0D0D] border-[2px] border-[#0D0D0D] shadow-[2.5px_2.5px_0px_0px_#0D0D0D] active:shadow-none flex items-center justify-center cursor-pointer transition-colors"
+                  className={`w-8 h-8 ${
+                    isWinter
+                      ? "bg-[#38BDF8] hover:bg-[#7DD3FC]"
+                      : "bg-[#FF7A9E] hover:bg-pink-400"
+                  } text-[#0D0D0D] border-[2px] border-[#0D0D0D] shadow-[2.5px_2.5px_0px_0px_#0D0D0D] active:shadow-none flex items-center justify-center cursor-pointer transition-colors`}
                 >
                   <ChevronLeft className="w-4 h-4 stroke-[3]" />
                 </motion.button>
@@ -96,7 +102,11 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                   whileTap={{ scale: 0.95 }}
                   onClick={handleNext}
                   aria-label="Next Project"
-                  className="w-8 h-8 bg-[#FF7A9E] hover:bg-pink-400 text-[#0D0D0D] border-[2px] border-[#0D0D0D] shadow-[2.5px_2.5px_0px_0px_#0D0D0D] active:shadow-none flex items-center justify-center cursor-pointer transition-colors"
+                  className={`w-8 h-8 ${
+                    isWinter
+                      ? "bg-[#38BDF8] hover:bg-[#7DD3FC]"
+                      : "bg-[#FF7A9E] hover:bg-pink-400"
+                  } text-[#0D0D0D] border-[2px] border-[#0D0D0D] shadow-[2.5px_2.5px_0px_0px_#0D0D0D] active:shadow-none flex items-center justify-center cursor-pointer transition-colors`}
                 >
                   <ChevronRight className="w-4 h-4 stroke-[3]" />
                 </motion.button>
@@ -116,8 +126,12 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                 exit="exit"
                 className="space-y-4"
               >
-                {/* Visual Box with Pink Border Frame (matching the photo) */}
-                <div className="border-[2.5px] border-[#0D0D0D] bg-[#FF7A9E] p-3 sm:p-4 relative shadow-[5px_5px_0px_0px_#0D0D0D] overflow-hidden">
+                {/* Visual Box Frame */}
+                <div
+                  className={`border-[2.5px] border-[#0D0D0D] ${
+                    isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#FF7A9E]"
+                  } p-3 sm:p-4 relative shadow-[5px_5px_0px_0px_#0D0D0D] overflow-hidden transition-colors`}
+                >
                   <div className="aspect-[16/9] relative bg-[#FFFDF5] border-[2.2px] border-[#0D0D0D] overflow-hidden flex items-center justify-center group shadow-[2px_2px_0px_0px_#0D0D0D]">
                     {activeProject.image ? (
                       <Image
@@ -135,7 +149,11 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                       </div>
                     )}
                     {/* Corner Tag */}
-                    <div className="absolute top-2.5 left-2.5 bg-[#6D4AFF] text-white border-[1.5px] border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase shadow-[1.5px_1.5px_0px_0px_#0D0D0D] z-10">
+                    <div
+                      className={`absolute top-2.5 left-2.5 ${
+                        isWinter ? "bg-[#1D4ED8]" : "bg-[#6D4AFF]"
+                      } text-white border-[1.5px] border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase shadow-[1.5px_1.5px_0px_0px_#0D0D0D] z-10`}
+                    >
                       FLAGSHIP // 0{currentIndex + 1}
                     </div>
                   </div>
@@ -153,7 +171,7 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                     {activeProject.description}
                   </p>
 
-                  {/* Tech Stack Pills (matching photo style) */}
+                  {/* Tech Stack Pills */}
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {activeProject.techStack.slice(0, 6).map((tech, tIdx) => (
                       <span
@@ -171,7 +189,9 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                       whileHover={{ x: -1, y: -1 }}
                       whileTap={{ x: 2, y: 2 }}
                       onClick={() => onOpenProjectModal(activeProject)}
-                      className="bg-white hover:bg-[#B5E635] text-[#0D0D0D] font-mono font-bold text-xs uppercase px-4 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                      className={`bg-white ${
+                        isWinter ? "hover:bg-[#38BDF8]" : "hover:bg-[#B5E635]"
+                      } text-[#0D0D0D] font-mono font-bold text-xs uppercase px-4 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 cursor-pointer transition-colors`}
                     >
                       <span>VIEW DETAILS</span>
                       <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -198,7 +218,11 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                         href={activeProject.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="bg-[#B5E635] hover:bg-lime-400 text-[#0D0D0D] font-mono font-bold text-xs uppercase px-3 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 transition-colors"
+                        className={`${
+                          isWinter
+                            ? "bg-[#38BDF8] hover:bg-[#7DD3FC]"
+                            : "bg-[#B5E635] hover:bg-lime-400"
+                        } text-[#0D0D0D] font-mono font-bold text-xs uppercase px-3 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] active:shadow-[1px_1px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 transition-colors`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>LIVE DEMO</span>
@@ -228,8 +252,13 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
         </div>
       </div>
 
-      {/* Right Column (35% width): CERTIFICATIONS (Acid Lime Background) */}
-      <div id="certifications" className="lg:col-span-4 bg-[#B5E635] p-6 sm:p-8 flex flex-col justify-between">
+      {/* Right Column (35% width): CERTIFICATIONS */}
+      <div
+        id="certifications"
+        className={`lg:col-span-4 ${
+          isWinter ? "bg-[#BAE6FD]" : "bg-[#B5E635]"
+        } p-6 sm:p-8 flex flex-col justify-between transition-colors`}
+      >
         <div className="space-y-4">
           <div className="flex items-center justify-between pb-3 border-b-2 border-[#0D0D0D]">
             <h2 className="font-display text-xl sm:text-2xl font-black uppercase text-[#0D0D0D] tracking-tight">
@@ -238,16 +267,19 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
             <Award className="w-5 h-5 text-[#0D0D0D]" />
           </div>
 
-          {/* Vertical Stack of Cards (matching photo) */}
+          {/* Vertical Stack of Cards */}
           <div className="space-y-3 pt-1">
-            {/* Card 1 */}
             <motion.div
               whileHover={{ y: -2 }}
               onClick={onOpenCertifications}
               className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold text-[#6D4AFF] uppercase">
+                <span
+                  className={`font-mono text-[10px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   IBM CERTIFIED
                 </span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -257,14 +289,17 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
               </h4>
             </motion.div>
 
-            {/* Card 2 */}
             <motion.div
               whileHover={{ y: -2 }}
               onClick={onOpenCertifications}
               className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold text-[#6D4AFF] uppercase">
+                <span
+                  className={`font-mono text-[10px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   GOOGLE CLOUD
                 </span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -274,14 +309,17 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
               </h4>
             </motion.div>
 
-            {/* Card 3 */}
             <motion.div
               whileHover={{ y: -2 }}
               onClick={onOpenCertifications}
               className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold text-[#6D4AFF] uppercase">
+                <span
+                  className={`font-mono text-[10px] font-bold ${
+                    isWinter ? "text-[#1D4ED8]" : "text-[#6D4AFF]"
+                  } uppercase`}
+                >
                   CERTIPORT, PEARSON
                 </span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -291,14 +329,17 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
               </h4>
             </motion.div>
 
-            {/* Card 4: Research Publication */}
             <motion.div
               whileHover={{ y: -2 }}
               onClick={onOpenCertifications}
               className="bg-white border-[2.2px] border-[#0D0D0D] p-3.5 sm:p-4 shadow-[4px_4px_0px_0px_#0D0D0D] cursor-pointer hover:bg-zinc-50 transition-all select-none"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] font-bold text-[#FF7A9E] uppercase">
+                <span
+                  className={`font-mono text-[10px] font-bold ${
+                    isWinter ? "text-[#0369A1]" : "text-[#FF7A9E]"
+                  } uppercase`}
+                >
                   RESEARCH PUBLICATION
                 </span>
                 <span className="text-[9px] bg-black text-white font-mono px-1">JETIR 2025</span>
