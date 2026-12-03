@@ -1,25 +1,13 @@
 "use client";
 import React, { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 interface WinterSnowfallProps {
   enabled?: boolean;
 }
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  kind: "square" | "cross";
-  color: string;
-  alpha: number;
-}
-
-const COLORS = ["#38BDF8", "#7DD3FC", "#FFFFFF", "#1D4ED8"];
-
 export default function WinterSnowfall({ enabled = true }: WinterSnowfallProps) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!enabled) return;
@@ -28,84 +16,221 @@ export default function WinterSnowfall({ enabled = true }: WinterSnowfallProps) 
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    let animationFrameId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-    const count = Math.min(64, Math.max(28, Math.floor(width / 26)));
-    const particles: Particle[] = Array.from({ length: count }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: 0.45 + Math.random() * 0.95,
-      size: i % 4 === 0 ? 4 : i % 2 === 0 ? 3 : 2,
-      kind: i % 5 === 0 ? "cross" : "square",
-      color: COLORS[i % COLORS.length],
-      alpha: 0.35 + Math.random() * 0.5,
-    }));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 100);
+    camera.position.z = 14;
+
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // 1. 3D Depth Pixel Snowfield
+    const snowCount = width < 768 ? 220 : 420;
+    const positions = new Float32Array(snowCount * 3);
+    const velocities = new Float32Array(snowCount * 2);
+
+    for (let i = 0; i < snowCount; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 34;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 24;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+      velocities[i * 2] = 0.018 + Math.random() * 0.032; // fall speed
+      velocities[i * 2 + 1] = Math.random() * Math.PI * 2; // phase
+    }
+
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+    const snowMat = new THREE.PointsMaterial({
+      color: 0x38bdf8,
+      size: 0.16,
+      transparent: true,
+      opacity: 0.85,
+    });
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    scene.add(snowPoints);
+
+    // Secondary crisp white snow layer
+    const whiteCount = Math.floor(snowCount * 0.55);
+    const whitePositions = new Float32Array(whiteCount * 3);
+    const whiteVelocities = new Float32Array(whiteCount * 2);
+    for (let i = 0; i < whiteCount; i++) {
+      whitePositions[i * 3] = (Math.random() - 0.5) * 32;
+      whitePositions[i * 3 + 1] = (Math.random() - 0.5) * 24;
+      whitePositions[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      whiteVelocities[i * 2] = 0.012 + Math.random() * 0.025;
+      whiteVelocities[i * 2 + 1] = Math.random() * Math.PI * 2;
+    }
+
+    const whiteGeo = new THREE.BufferGeometry();
+    whiteGeo.setAttribute("position", new THREE.BufferAttribute(whitePositions, 3));
+    const whiteMat = new THREE.PointsMaterial({
+      color: 0xffffff,
+      size: 0.13,
+      transparent: true,
+      opacity: 0.9,
+    });
+    const whitePoints = new THREE.Points(whiteGeo, whiteMat);
+    scene.add(whitePoints);
+
+    // 2. Floating 3D Neo-Brutalist Low-Poly Ice Crystals (with ink edges)
+    const crystalGroup = new THREE.Group();
+    const crystalBaseGeo = new THREE.OctahedronGeometry(0.45, 0);
+    const crystalEdgeGeo = new THREE.EdgesGeometry(crystalBaseGeo);
+    const crystalFaceMat = new THREE.MeshBasicMaterial({
+      color: 0xbae6fd,
+      transparent: true,
+      opacity: 0.55,
+    });
+    const crystalEdgeMat = new THREE.LineBasicMaterial({
+      color: 0x0d0d0d,
+      transparent: true,
+      opacity: 0.75,
+    });
+
+    interface CrystalMeta {
+      mesh: THREE.Group;
+      rx: number;
+      ry: number;
+      floatOffset: number;
+      baseY: number;
+    }
+
+    const crystals: CrystalMeta[] = [];
+    const crystalCoords: Array<[number, number, number, number]> = [
+      [-11.5, 5.5, -2, 0.9],
+      [11.5, 4.5, -3, 1.0],
+      [-12.5, -2.5, -1, 0.75],
+      [12.2, -3.8, -2, 0.85],
+      [-9.5, -6.5, -4, 0.7],
+      [9.8, 6.8, -4, 0.8],
+    ];
+
+    for (const [cx, cy, cz, scale] of crystalCoords) {
+      const crystal = new THREE.Group();
+      const mesh = new THREE.Mesh(crystalBaseGeo, crystalFaceMat);
+      const edges = new THREE.LineSegments(crystalEdgeGeo, crystalEdgeMat);
+      crystal.add(mesh);
+      crystal.add(edges);
+      crystal.position.set(cx, cy, cz);
+      crystal.scale.setScalar(scale);
+      crystalGroup.add(crystal);
+      crystals.push({
+        mesh: crystal,
+        rx: 0.004 + Math.random() * 0.006,
+        ry: 0.006 + Math.random() * 0.008,
+        floatOffset: Math.random() * Math.PI * 2,
+        baseY: cy,
+      });
+    }
+    scene.add(crystalGroup);
+
+    // Subtle cursor parallax
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const handleMouseMove = (e: MouseEvent) => {
+      pointer.targetX = (e.clientX / width - 0.5) * 1.4;
+      pointer.targetY = -(e.clientY / height - 0.5) * 0.9;
+    };
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
     };
-
     window.addEventListener("resize", handleResize);
 
-    let tick = 0;
-    const render = () => {
-      tick += 0.015;
-      ctx.clearRect(0, 0, width, height);
+    let time = 0;
+    let frameId = 0;
 
-      for (const p of particles) {
-        p.x += p.vx + Math.sin(tick + p.y * 0.01) * 0.22;
-        p.y += p.vy;
+    const animate = () => {
+      time += 0.016;
 
-        if (p.y > height + 10) {
-          p.y = -10;
-          p.x = Math.random() * width;
-        }
-        if (p.x > width + 10) p.x = -10;
-        if (p.x < -10) p.x = width + 10;
+      // Smooth camera parallax
+      pointer.x += (pointer.targetX - pointer.x) * 0.05;
+      pointer.y += (pointer.targetY - pointer.y) * 0.05;
+      camera.position.x = pointer.x;
+      camera.position.y = pointer.y;
+      camera.lookAt(0, 0, 0);
 
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = p.color;
-
-        const px = Math.round(p.x);
-        const py = Math.round(p.y);
-
-        if (p.kind === "cross") {
-          ctx.fillRect(px - 2, py, 5, 1.5);
-          ctx.fillRect(px, py - 2, 1.5, 5);
-        } else {
-          ctx.fillRect(px, py, p.size, p.size);
+      // Update cyan snow
+      const posAttr = snowGeo.getAttribute("position") as THREE.BufferAttribute;
+      const arr = posAttr.array as Float32Array;
+      for (let i = 0; i < snowCount; i++) {
+        arr[i * 3 + 1] -= velocities[i * 2];
+        arr[i * 3] += Math.sin(time + velocities[i * 2 + 1]) * 0.008;
+        if (arr[i * 3 + 1] < -12) {
+          arr[i * 3 + 1] = 12;
+          arr[i * 3] = (Math.random() - 0.5) * 34;
         }
       }
+      posAttr.needsUpdate = true;
 
-      ctx.globalAlpha = 1;
-      animationFrameId = window.requestAnimationFrame(render);
+      // Update white snow
+      const wAttr = whiteGeo.getAttribute("position") as THREE.BufferAttribute;
+      const wArr = wAttr.array as Float32Array;
+      for (let i = 0; i < whiteCount; i++) {
+        wArr[i * 3 + 1] -= whiteVelocities[i * 2];
+        wArr[i * 3] += Math.cos(time * 0.8 + whiteVelocities[i * 2 + 1]) * 0.006;
+        if (wArr[i * 3 + 1] < -12) {
+          wArr[i * 3 + 1] = 12;
+          wArr[i * 3] = (Math.random() - 0.5) * 32;
+        }
+      }
+      wAttr.needsUpdate = true;
+
+      // Spin and bob 3D ice crystals
+      for (const c of crystals) {
+        c.mesh.rotation.x += c.rx;
+        c.mesh.rotation.y += c.ry;
+        c.mesh.position.y = c.baseY + Math.sin(time * 1.2 + c.floatOffset) * 0.35;
+      }
+
+      renderer.render(scene, camera);
+      frameId = window.requestAnimationFrame(animate);
     };
 
-    animationFrameId = window.requestAnimationFrame(render);
+    frameId = window.requestAnimationFrame(animate);
 
     return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
-      window.cancelAnimationFrame(animationFrameId);
+      snowGeo.dispose();
+      snowMat.dispose();
+      whiteGeo.dispose();
+      whiteMat.dispose();
+      crystalBaseGeo.dispose();
+      crystalEdgeGeo.dispose();
+      crystalFaceMat.dispose();
+      crystalEdgeMat.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, [enabled]);
 
   if (!enabled) return null;
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={containerRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 motion-reduce:hidden"
+      className="fixed inset-0 pointer-events-none z-20 motion-reduce:hidden"
     />
   );
 }
