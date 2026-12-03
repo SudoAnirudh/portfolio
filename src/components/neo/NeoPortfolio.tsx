@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { portfolioData, Project } from "@/data/portfolio";
 import NeoNavbar from "./NeoNavbar";
 import NeoHero from "./NeoHero";
@@ -23,7 +23,15 @@ export default function NeoPortfolio() {
   const [initialSkillFilter, setInitialSkillFilter] = useState<string | undefined>(undefined);
   const [isCertificationsOpen, setIsCertificationsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+
+  // Theme states
+  const [theme, setTheme] = useState<"winter" | "classic">("winter");
   const [snowEnabled, setSnowEnabled] = useState(true);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.body.style.backgroundColor = theme === "winter" ? "#E6F2FA" : "#F4F4EE";
+  }, [theme]);
 
   // Smooth scroll handler
   const handleScrollTo = (sectionId: string) => {
@@ -71,8 +79,8 @@ export default function NeoPortfolio() {
 
   return (
     <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center relative">
-      {/* Winter Vibes Pixel/Glyph Snowfall Overlay */}
-      <WinterSnowfall enabled={snowEnabled} />
+      {/* Winter Vibes Canvas Pixel-Snowfall Overlay */}
+      <WinterSnowfall enabled={theme === "winter" && snowEnabled} />
 
       {/* Neo-Brutalist Bento Outer Canvas */}
       <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col relative z-10">
@@ -82,6 +90,8 @@ export default function NeoPortfolio() {
           onOpenSkills={() => handleOpenSkills()}
           onOpenResearch={() => setIsCertificationsOpen(true)}
           onScrollTo={handleScrollTo}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === "winter" ? "classic" : "winter"))}
           snowEnabled={snowEnabled}
           onToggleSnow={() => setSnowEnabled((prev) => !prev)}
         />
@@ -91,30 +101,32 @@ export default function NeoPortfolio() {
           onViewWork={() => handleScrollTo("projects")}
           onOpenResume={handleOpenResume}
           onOpenContact={() => setIsContactOpen(true)}
+          theme={theme}
         />
 
         {/* Row 3: Skills Strip */}
-        <NeoSkillsStrip onOpenSkills={handleOpenSkills} />
+        <NeoSkillsStrip onOpenSkills={handleOpenSkills} theme={theme} />
 
         {/* Row 4: Middle Bento (Featured Projects Carousel + Certifications) */}
         <NeoMiddleBento
           onOpenProjectModal={handleOpenProjectModal}
           onOpenAllProjects={() => setIsAllProjectsOpen(true)}
           onOpenCertifications={() => setIsCertificationsOpen(true)}
+          theme={theme}
         />
 
         {/* Row 5: Bottom Bento (Experience Timeline + Let's Build CTA) */}
         <NeoBottomBento
           onOpenResume={handleOpenResume}
           onOpenContact={() => setIsContactOpen(true)}
+          theme={theme}
         />
 
         {/* Row 6: Footer */}
-        <NeoFooter onOpenContact={() => setIsContactOpen(true)} />
+        <NeoFooter onOpenContact={() => setIsContactOpen(true)} theme={theme} />
       </div>
 
       {/* Interactive Modals */}
-      {/* 1. Deep Project Case Study & Live Simulators */}
       <ProjectModal
         project={selectedProject}
         currentIndex={currentProjectIndex}
@@ -126,27 +138,23 @@ export default function NeoPortfolio() {
         onNavigate={handleNavigateProject}
       />
 
-      {/* 2. All 9 Projects Archive */}
       <AllProjectsModal
         isOpen={isAllProjectsOpen}
         onClose={() => setIsAllProjectsOpen(false)}
         onSelectProject={(project) => handleOpenProjectModal(project)}
       />
 
-      {/* 3. 46+ Technical Skills Archive */}
       <SkillsModal
         isOpen={isSkillsOpen}
         onClose={() => setIsSkillsOpen(false)}
         initialSkill={initialSkillFilter}
       />
 
-      {/* 4. Certifications, Research Paper & Achievements */}
       <CertificationsModal
         isOpen={isCertificationsOpen}
         onClose={() => setIsCertificationsOpen(false)}
       />
 
-      {/* 5. Contact Composer Modal */}
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
