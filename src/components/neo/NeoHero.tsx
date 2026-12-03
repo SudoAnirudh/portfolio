@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowDown, Mail, Copy, Check, Coffee, Snowflake } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
 import { portfolioData } from "@/data/portfolio";
+import { SnowCapEdge, NeoSnowman, NeoFrostCrystal, NeoHotMug } from "./WinterArt";
 
 interface NeoHeroProps {
   onViewWork: () => void;
@@ -55,7 +56,13 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
   return (
     <section id="hero" className="w-full bg-white grid grid-cols-1 lg:grid-cols-12 relative overflow-hidden">
       {/* Left Column: Bio & CTAs */}
-      <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between graph-paper border-b-[2.5px] lg:border-b-0 lg:border-r-[2.5px] border-[#0D0D0D]">
+      <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between graph-paper border-b-[2.5px] lg:border-b-0 lg:border-r-[2.5px] border-[#0D0D0D] relative">
+        {isWinter && (
+          <div className="hidden sm:block absolute top-5 right-5 z-10">
+            <NeoFrostCrystal size={48} color="#BAE6FD" />
+          </div>
+        )}
+
         <div className="space-y-6">
           {/* Greeting Pill */}
           <div>
@@ -203,6 +210,16 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#FF7A9E]"
         } p-6 sm:p-10 lg:p-12 flex flex-col items-center justify-start lg:justify-center relative min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden transition-colors`}
       >
+        {/* Snow-capped top border inside the Alpine Midnight Hero grid */}
+        {isWinter && <SnowCapEdge className="absolute top-0 left-0 right-0 z-10" />}
+
+        {/* Cozy Hot Cocoa Mug in top-right of Alpine frame */}
+        {isWinter && (
+          <div className="absolute top-7 right-4 sm:right-6 z-10">
+            <NeoHotMug size={44} />
+          </div>
+        )}
+
         {/* Layered Photo Assembly */}
         <div className="relative w-56 sm:w-64 lg:w-72 aspect-[4/5] flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:-translate-y-12">
           {/* Layer 1 (Behind): Offset Accent Box */}
@@ -257,6 +274,13 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           </div>
         </div>
 
+        {/* Neo-Brutalist Snowman Mascot tucked at bottom-left of Alpine frame */}
+        {isWinter && (
+          <div className="absolute bottom-2 left-3 sm:bottom-3 sm:left-5 z-20">
+            <NeoSnowman size={82} />
+          </div>
+        )}
+
         {/* Layer 3: Dev Config Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -264,7 +288,7 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           transition={{ delay: 0.2 }}
           onClick={handleCopyCode}
           title={isWinter ? "Click to copy winter dev config" : "Click to copy sarcastic dev config"}
-          className={`absolute bottom-3 right-3 sm:bottom-5 sm:right-6 lg:bottom-6 lg:right-6 border-[2.5px] border-[#0D0D0D] p-3.5 sm:p-4 z-20 w-[230px] sm:w-[260px] font-mono text-[10px] sm:text-[11px] leading-tight cursor-pointer transition-colors select-none ${
+          className={`absolute bottom-3 right-3 sm:bottom-5 sm:right-6 lg:bottom-6 lg:right-6 border-[2.5px] border-[#0D0D0D] p-3.5 sm:p-4 z-20 w-[220px] sm:w-[255px] font-mono text-[10px] sm:text-[11px] leading-tight cursor-pointer transition-colors select-none ${
             isWinter
               ? "bg-[#E0F2FE] text-[#0D0D0D] shadow-[6px_6px_0px_0px_#38BDF8] hover:bg-[#BAE6FD]"
               : "bg-[#6D4AFF] text-white shadow-[6px_6px_0px_0px_#0D0D0D] hover:bg-violet-700"
