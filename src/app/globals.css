@@ -37,6 +37,31 @@
   --neo-accent-tint: #F4F4EE;
 }
 
+/* Modal Accent Overrides in Winter Mode */
+[data-theme="winter"] .fixed [class*="bg-[#B5E635]"] {
+  background-color: #38BDF8;
+}
+
+[data-theme="winter"] .fixed [class*="hover:bg-lime-400"]:hover {
+  background-color: #7DD3FC;
+}
+
+[data-theme="winter"] .fixed [class*="bg-[#6D4AFF]"] {
+  background-color: #1D4ED8;
+}
+
+[data-theme="winter"] .fixed [class*="hover:bg-violet-700"]:hover {
+  background-color: #1E40AF;
+}
+
+[data-theme="winter"] .fixed [class*="text-[#6D4AFF]"] {
+  color: #1D4ED8;
+}
+
+[data-theme="winter"] .fixed [class*="bg-[#FF7A9E]"] {
+  background-color: #BAE6FD;
+}
+
 /* Neo-Brutalist Utilities */
 .graph-paper {
   background-image: 
