@@ -158,17 +158,22 @@ export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
         {featuredSkills.map((skill, index) => (
           <motion.div
             key={index}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ delay: index * 0.05, type: "spring", stiffness: 240, damping: 20 }}
             whileHover={{ y: -3, backgroundColor: isWinter ? "#E0F2FE" : "#FAF9F6" }}
             onClick={() => onOpenSkills(skill.name)}
             className="relative py-5 px-3 sm:py-6 bg-white flex flex-col items-center justify-center text-center gap-2 cursor-pointer group transition-all select-none hover:shadow-[inset_0_-4px_0_0_#0D0D0D]"
           >
             {isWinter && (
-              <span
+              <motion.span
                 aria-hidden="true"
+                whileHover={{ rotate: 90 }}
                 className="absolute top-1.5 right-2 text-[10px] font-mono font-bold text-[#38BDF8] group-hover:text-[#1D4ED8] transition-colors"
               >
                 ❄
-              </span>
+              </motion.span>
             )}
             <div className="group-hover:scale-110 transition-transform drop-shadow-[2px_2px_0px_rgba(13,13,13,0.3)]">
               {skill.icon}
