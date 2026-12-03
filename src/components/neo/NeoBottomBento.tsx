@@ -48,8 +48,16 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
         <div className="md:col-span-9 p-6 sm:p-8 flex flex-col justify-between bg-white graph-paper">
           <div className="relative pl-6 sm:pl-8 space-y-6 before:content-[''] before:absolute before:left-2.5 sm:before:left-3 before:top-2 before:bottom-2 before:w-[2px] before:bg-[#0D0D0D]">
             {/* Experience Item 1: MindMatrix */}
-            <div className="relative">
-              <span
+            <motion.div
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.35 }}
+              className="relative"
+            >
+              <motion.span
+                animate={isWinter ? { scale: [1, 1.15, 1] } : undefined}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                 className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                   isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
                 } border-2 border-[#0D0D0D] ring-2 ring-white`}
@@ -71,11 +79,19 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                   Architected Nimma-Guru, a community mentorship mobile app in Kotlin &amp; Jetpack Compose connecting students with local mentors. Integrated Google Gemini 2.0 Flash for voice query assistance and AI mentor matching with real-time Firebase sync across 10+ Material 3 screens.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Experience Item 2: HeproAI */}
-            <div className="relative">
-              <span
+            <motion.div
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: 0.08, duration: 0.35 }}
+              className="relative"
+            >
+              <motion.span
+                animate={isWinter ? { scale: [1, 1.15, 1] } : undefined}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
                 className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                   isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
                 } border-2 border-[#0D0D0D] ring-2 ring-white`}
@@ -97,11 +113,19 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                   Engineered multi-dimensional student analytics engine tracking Academic, Wellness, and Career Readiness metrics across 200+ profiles with sub-100ms inference. Applied K-Means behavioral cohort segmentation and built interactive Power BI and Python dashboards.
                 </p>
               </div>
-            </div>
+            </motion.div>
 
             {/* Experience Item 3: SIT Mangalore Education */}
-            <div className="relative">
-              <span
+            <motion.div
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: 0.16, duration: 0.35 }}
+              className="relative"
+            >
+              <motion.span
+                animate={isWinter ? { scale: [1, 1.15, 1] } : undefined}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
                 className={`absolute -left-[19px] sm:-left-[25px] top-1.5 w-3 h-3 sm:w-3.5 sm:h-3.5 ${
                   isWinter ? "bg-[#38BDF8] rotate-45 rounded-none" : "bg-[#0D0D0D] rounded-full"
                 } border-2 border-[#0D0D0D] ring-2 ring-white`}
@@ -130,7 +154,7 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
                   Specialized in Autonomous Agentic Workflows, ReAct Frameworks, INT8 Edge ML Inference (TensorFlow Lite), and Asynchronous Distributed Microservices (FastAPI &amp; Celery).
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
 
           {/* View Full Resume Button */}
@@ -191,10 +215,10 @@ export const NeoBottomBento: React.FC<NeoBottomBentoProps> = ({
           </div>
         </div>
 
-        {/* Bottom-right Winter Mascot + Ice Crystal OR Classic Starburst */}
+        {/* Bottom-right Interactive Winter Mascot + Ice Crystal OR Classic Starburst */}
         {isWinter ? (
-          <div className="absolute -bottom-2 right-2 z-0 flex items-end gap-1">
-            <NeoSnowman size={66} className="translate-y-1" />
+          <div className="absolute -bottom-2 right-2 z-10 flex items-end gap-1">
+            <NeoSnowman size={66} interactive className="translate-y-1" />
             <NeoFrostCrystal size={90} color="#38BDF8" className="translate-x-3 translate-y-3" />
           </div>
         ) : (
