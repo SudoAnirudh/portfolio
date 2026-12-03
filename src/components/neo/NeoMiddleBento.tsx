@@ -2,9 +2,10 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink, Award, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink, Award, CheckCircle2, Snowflake } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { portfolioData, Project } from "@/data/portfolio";
+import { SnowCapEdge, NeoFrostCrystal } from "./WinterArt";
 
 interface NeoMiddleBentoProps {
   onOpenProjectModal: (project: Project) => void;
@@ -65,10 +66,11 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
         <div>
           {/* Top Header Row with Title, View All, and Arrows */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-zinc-200">
-            <div>
+            <div className="flex items-center gap-2">
               <h2 className="font-display text-xl sm:text-2xl font-black uppercase text-[#0D0D0D] tracking-tight">
                 FEATURED PROJECTS
               </h2>
+              {isWinter && <Snowflake className="w-4 h-4 text-[#38BDF8] stroke-[2.5]" />}
             </div>
 
             <div className="flex items-center gap-2">
@@ -130,8 +132,9 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                 <div
                   className={`border-[2.5px] border-[#0D0D0D] ${
                     isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#FF7A9E]"
-                  } p-3 sm:p-4 relative shadow-[5px_5px_0px_0px_#0D0D0D] overflow-hidden transition-colors`}
+                  } p-3 sm:p-4 pt-5 sm:pt-6 relative shadow-[5px_5px_0px_0px_#0D0D0D] overflow-hidden transition-colors`}
                 >
+                  {isWinter && <SnowCapEdge className="absolute top-0 left-0 right-0 z-10" />}
                   <div className="aspect-[16/9] relative bg-[#FFFDF5] border-[2.2px] border-[#0D0D0D] overflow-hidden flex items-center justify-center group shadow-[2px_2px_0px_0px_#0D0D0D]">
                     {activeProject.image ? (
                       <Image
@@ -257,14 +260,19 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
         id="certifications"
         className={`lg:col-span-4 ${
           isWinter ? "bg-[#BAE6FD]" : "bg-[#B5E635]"
-        } p-6 sm:p-8 flex flex-col justify-between transition-colors`}
+        } p-6 sm:p-8 flex flex-col justify-between transition-colors relative overflow-hidden`}
       >
-        <div className="space-y-4">
+        {isWinter && <SnowCapEdge className="absolute top-0 left-0 right-0 z-10" />}
+        <div className="space-y-4 pt-2">
           <div className="flex items-center justify-between pb-3 border-b-2 border-[#0D0D0D]">
             <h2 className="font-display text-xl sm:text-2xl font-black uppercase text-[#0D0D0D] tracking-tight">
               CERTIFICATIONS
             </h2>
-            <Award className="w-5 h-5 text-[#0D0D0D]" />
+            {isWinter ? (
+              <NeoFrostCrystal size={28} color="#FFFFFF" />
+            ) : (
+              <Award className="w-5 h-5 text-[#0D0D0D]" />
+            )}
           </div>
 
           {/* Vertical Stack of Cards */}
