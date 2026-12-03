@@ -23,6 +23,7 @@ export default function NeoPortfolio() {
   const [initialSkillFilter, setInitialSkillFilter] = useState<string | undefined>(undefined);
   const [isCertificationsOpen, setIsCertificationsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const [snowEnabled, setSnowEnabled] = useState(true);
 
   // Smooth scroll handler
   const handleScrollTo = (sectionId: string) => {
@@ -70,8 +71,8 @@ export default function NeoPortfolio() {
 
   return (
     <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center relative">
-      {/* Winter Vibes Snowfall Overlay */}
-      <WinterSnowfall />
+      {/* Winter Vibes Pixel/Glyph Snowfall Overlay */}
+      <WinterSnowfall enabled={snowEnabled} />
 
       {/* Neo-Brutalist Bento Outer Canvas */}
       <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col relative z-10">
@@ -81,6 +82,8 @@ export default function NeoPortfolio() {
           onOpenSkills={() => handleOpenSkills()}
           onOpenResearch={() => setIsCertificationsOpen(true)}
           onScrollTo={handleScrollTo}
+          snowEnabled={snowEnabled}
+          onToggleSnow={() => setSnowEnabled((prev) => !prev)}
         />
 
         {/* Row 2: Hero Split */}
