@@ -5,7 +5,7 @@
   --font-body: "Space Grotesk", sans-serif;
   --font-mono: monospace;
 
-  /* Neo-Brutalist Bento Palette (Winter Edition) */
+  /* Neo-Brutalist Bento Palette */
   --color-neo-lime: #B5E635;
   --color-neo-violet: #6D4AFF;
   --color-neo-pink: #FF7A9E;
@@ -14,12 +14,27 @@
   --color-neo-ink: #0D0D0D;
   --color-neo-bg: #E6F2FA;
   --color-winter-ice: #E0F2FE;
-  --color-winter-frost: #38BDF8;
+  --color-winter-frost: #BAE6FD;
   --color-winter-cobalt: #1D4ED8;
   --color-winter-midnight: #0F172A;
 
   --radius-xl: 24px;
   --radius-2xl: 40px;
+}
+
+:root,
+[data-theme="winter"] {
+  --neo-accent-primary: #38BDF8;
+  --neo-accent-secondary: #1D4ED8;
+  --neo-accent-surface: #BAE6FD;
+  --neo-accent-tint: #E0F2FE;
+}
+
+[data-theme="classic"] {
+  --neo-accent-primary: #B5E635;
+  --neo-accent-secondary: #6D4AFF;
+  --neo-accent-surface: #FF7A9E;
+  --neo-accent-tint: #F4F4EE;
 }
 
 /* Neo-Brutalist Utilities */
@@ -109,28 +124,6 @@
 @keyframes scaleUp {
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
-}
-
-@keyframes winterPixelFall {
-  0% {
-    transform: translate3d(0, -8vh, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate3d(16px, 50vh, 0) rotate(90deg);
-  }
-  100% {
-    transform: translate3d(-12px, 108vh, 0) rotate(180deg);
-  }
-}
-
-.winter-pixel-flake {
-  position: absolute;
-  top: -8vh;
-  line-height: 1;
-  animation-name: winterPixelFall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
 }
 
 .animate-fade-in {
