@@ -5,14 +5,17 @@
   --font-body: "Space Grotesk", sans-serif;
   --font-mono: monospace;
 
-  /* Neo-Brutalist Bento Palette */
+  /* Neo-Brutalist Bento Palette (Winter Vibes Edition) */
   --color-neo-lime: #B5E635;
   --color-neo-violet: #6D4AFF;
   --color-neo-pink: #FF7A9E;
   --color-neo-yellow: #FFDE59;
   --color-neo-cyan: #38BDF8;
   --color-neo-ink: #0D0D0D;
-  --color-neo-bg: #F4F4EE;
+  --color-neo-bg: #EAF4FA;
+  --color-winter-ice: #E0F2FE;
+  --color-winter-frost: #BAE6FD;
+  --color-winter-glacier: #7DD3FC;
 
   --radius-xl: 24px;
   --radius-2xl: 40px;
@@ -21,8 +24,8 @@
 /* Neo-Brutalist Utilities */
 .graph-paper {
   background-image: 
-    linear-gradient(to right, rgba(13, 13, 13, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(13, 13, 13, 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgba(14, 116, 144, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -98,6 +101,30 @@
 @keyframes scaleUp {
   from { transform: scale(0.95); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 108vh, 0);
+  }
+}
+
+.winter-snowflake {
+  position: absolute;
+  top: -10vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 35%, #bae6fd 100%);
+  border: 1px solid rgba(13, 13, 13, 0.25);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
 }
 
 .animate-fade-in {
