@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { portfolioData, Project } from "@/data/portfolio";
 import NeoNavbar from "./NeoNavbar";
 import NeoHero from "./NeoHero";
@@ -13,6 +14,9 @@ import AllProjectsModal from "./AllProjectsModal";
 import SkillsModal from "./SkillsModal";
 import CertificationsModal from "./CertificationsModal";
 import ContactModal from "./ContactModal";
+
+const WINTER_TICKER =
+  "❄️ PORTFOLIO_OS v1.1 // WINTER_BUILD // AMBIENT: -4°C // AUTONOMOUS AGENTS & GENAI SYSTEMS // FASTAPI + PGVECTOR + NEXT.JS // OPEN FOR HIGH-IMPACT ROLES // ";
 
 export default function NeoPortfolio() {
   // Modal states
@@ -79,7 +83,7 @@ export default function NeoPortfolio() {
 
   return (
     <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center relative">
-      {/* Winter Vibes Canvas Pixel-Snowfall Overlay */}
+      {/* Cursor-Reactive Frost Sparks & Gentle Micro-Snow */}
       <WinterSnowfall enabled={theme === "winter" && snowEnabled} />
 
       {/* Neo-Brutalist Bento Outer Canvas */}
@@ -95,6 +99,20 @@ export default function NeoPortfolio() {
           snowEnabled={snowEnabled}
           onToggleSnow={() => setSnowEnabled((prev) => !prev)}
         />
+
+        {/* Winter Status Marquee Strip */}
+        {theme === "winter" && (
+          <div className="w-full bg-[#0F172A] text-[#BAE6FD] border-b-[2.5px] border-[#0D0D0D] h-7 flex items-center overflow-hidden select-none">
+            <motion.div
+              className="flex whitespace-nowrap font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            >
+              <span className="pr-4">{WINTER_TICKER}</span>
+              <span className="pr-4">{WINTER_TICKER}</span>
+            </motion.div>
+          </div>
+        )}
 
         {/* Row 2: Hero Split */}
         <NeoHero
