@@ -5,17 +5,18 @@
   --font-body: "Space Grotesk", sans-serif;
   --font-mono: monospace;
 
-  /* Neo-Brutalist Bento Palette (Winter Vibes Edition) */
+  /* Neo-Brutalist Bento Palette (Winter Edition) */
   --color-neo-lime: #B5E635;
   --color-neo-violet: #6D4AFF;
   --color-neo-pink: #FF7A9E;
   --color-neo-yellow: #FFDE59;
   --color-neo-cyan: #38BDF8;
   --color-neo-ink: #0D0D0D;
-  --color-neo-bg: #EAF4FA;
+  --color-neo-bg: #E6F2FA;
   --color-winter-ice: #E0F2FE;
-  --color-winter-frost: #BAE6FD;
-  --color-winter-glacier: #7DD3FC;
+  --color-winter-frost: #38BDF8;
+  --color-winter-cobalt: #1D4ED8;
+  --color-winter-midnight: #0F172A;
 
   --radius-xl: 24px;
   --radius-2xl: 40px;
@@ -24,8 +25,8 @@
 /* Neo-Brutalist Utilities */
 .graph-paper {
   background-image: 
-    linear-gradient(to right, rgba(14, 116, 144, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 116, 144, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -33,6 +34,13 @@
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.graph-paper-frost {
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -103,25 +111,23 @@
   to { transform: scale(1); opacity: 1; }
 }
 
-@keyframes snowfall {
+@keyframes winterPixelFall {
   0% {
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(14px, 50vh, 0);
+    transform: translate3d(16px, 50vh, 0) rotate(90deg);
   }
   100% {
-    transform: translate3d(-10px, 108vh, 0);
+    transform: translate3d(-12px, 108vh, 0) rotate(180deg);
   }
 }
 
-.winter-snowflake {
+.winter-pixel-flake {
   position: absolute;
-  top: -10vh;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #ffffff 35%, #bae6fd 100%);
-  border: 1px solid rgba(13, 13, 13, 0.25);
-  animation-name: snowfall;
+  top: -8vh;
+  line-height: 1;
+  animation-name: winterPixelFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
