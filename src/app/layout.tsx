@@ -131,7 +131,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
       </head>
       <body
-        className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${vt323.variable} ${pacifico.variable} bg-[#F4F4EE] font-body text-zinc-900 overflow-x-hidden p-2 sm:p-4 md:p-6 lg:p-8`}
+        className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${vt323.variable} ${pacifico.variable} bg-[#EAF4FA] font-body text-zinc-900 overflow-x-hidden p-2 sm:p-4 md:p-6 lg:p-8`}
         suppressHydrationWarning
       >
         <div className="fixed inset-0 pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-50"></div>
