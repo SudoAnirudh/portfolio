@@ -7,6 +7,7 @@ import NeoSkillsStrip from "./NeoSkillsStrip";
 import NeoMiddleBento from "./NeoMiddleBento";
 import NeoBottomBento from "./NeoBottomBento";
 import NeoFooter from "./NeoFooter";
+import WinterSnowfall from "./WinterSnowfall";
 import ProjectModal from "@/components/ProjectModal";
 import AllProjectsModal from "./AllProjectsModal";
 import SkillsModal from "./SkillsModal";
@@ -68,9 +69,12 @@ export default function NeoPortfolio() {
   };
 
   return (
-    <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center">
+    <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center relative">
+      {/* Winter Vibes Snowfall Overlay */}
+      <WinterSnowfall />
+
       {/* Neo-Brutalist Bento Outer Canvas */}
-      <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col">
+      <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col relative z-10">
         {/* Row 1: Navbar */}
         <NeoNavbar
           onOpenContact={() => setIsContactOpen(true)}
