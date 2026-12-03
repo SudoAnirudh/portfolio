@@ -1,7 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, ArrowDown, Mail, Copy, Check, Coffee, Snowflake } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
 import { portfolioData } from "@/data/portfolio";
@@ -23,6 +23,25 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
   const isWinter = theme === "winter";
   const [copiedCode, setCopiedCode] = useState(false);
   const [photoStyle, setPhotoStyle] = useState<"vector" | "golden">("vector");
+
+  // Subtle 3D tilt for the layered portrait assembly
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 180, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 180, damping: 20 });
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+
+  const handlePortraitMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handlePortraitLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
 
   const photoSources = {
     vector: "/profile_vector.jpg",
@@ -67,8 +86,9 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           {/* Greeting Pill */}
           <div>
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
               className={`inline-flex items-center gap-2 ${
                 isWinter ? "bg-[#1D4ED8]" : "bg-[#6D4AFF]"
               } text-white border-[2.2px] border-[#0D0D0D] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_0px_#0D0D0D] transition-colors`}
@@ -88,19 +108,34 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           </div>
 
           {/* Display Heading */}
-          <div className="space-y-1">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.08, type: "spring", stiffness: 220, damping: 22 }}
+            className="space-y-1"
+          >
             <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl xl:text-8xl font-black uppercase text-[#0D0D0D] tracking-tighter leading-[0.95]">
               AI / ML<br />ENGINEER
             </h1>
-          </div>
+          </motion.div>
 
           {/* Monospace Subtext / Bio */}
-          <p className="font-mono text-xs sm:text-sm text-zinc-800 leading-relaxed max-w-xl font-medium">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.14, duration: 0.35 }}
+            className="font-mono text-xs sm:text-sm text-zinc-800 leading-relaxed max-w-xl font-medium"
+          >
             I build autonomous agentic workflows, production GenAI backends (FastAPI &amp; pgvector), and edge ML systems with clean, efficient code.
-          </p>
+          </motion.p>
 
           {/* Action Buttons: VIEW MY WORK & DOWNLOAD RESUME */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.35 }}
+            className="flex flex-wrap items-center gap-3 pt-2"
+          >
             <motion.button
               whileHover={{ x: -1, y: -1 }}
               whileTap={{ x: 2, y: 2 }}
@@ -126,7 +161,7 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
               <span>DOWNLOAD RESUME</span>
               <ArrowDown className="w-4 h-4 stroke-[2.5]" />
             </motion.button>
-          </div>
+          </motion.div>
         </div>
 
         {/* CONNECT WITH ME Strip */}
@@ -206,22 +241,25 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
 
       {/* Right Column: Alpine Midnight (Winter) or Coral Frame (Classic) */}
       <div
+        onMouseMove={handlePortraitMove}
+        onMouseLeave={handlePortraitLeave}
         className={`lg:col-span-5 ${
           isWinter ? "bg-[#0F172A] graph-paper-frost" : "bg-[#FF7A9E]"
         } p-6 sm:p-10 lg:p-12 flex flex-col items-center justify-start lg:justify-center relative min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] overflow-hidden transition-colors`}
       >
-        {/* Snow-capped top border inside the Alpine Midnight Hero grid */}
         {isWinter && <SnowCapEdge className="absolute top-0 left-0 right-0 z-10" />}
 
-        {/* Cozy Hot Cocoa Mug in top-right of Alpine frame */}
         {isWinter && (
           <div className="absolute top-7 right-4 sm:right-6 z-10">
             <NeoHotMug size={44} />
           </div>
         )}
 
-        {/* Layered Photo Assembly */}
-        <div className="relative w-56 sm:w-64 lg:w-72 aspect-[4/5] flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:-translate-y-12">
+        {/* Layered 3D-Tilt Photo Assembly */}
+        <motion.div
+          style={{ rotateX, rotateY, transformPerspective: 900 }}
+          className="relative w-56 sm:w-64 lg:w-72 aspect-[4/5] flex items-center justify-center my-4 sm:my-6 lg:my-0 lg:-translate-y-12"
+        >
           {/* Layer 1 (Behind): Offset Accent Box */}
           <div
             className={`absolute inset-0 ${
@@ -231,7 +269,6 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
 
           {/* Layer 2 (Middle): Main Photo Frame */}
           <div className="absolute inset-0 bg-white border-[2.5px] border-[#0D0D0D] shadow-[6px_6px_0px_0px_#0D0D0D] overflow-hidden group">
-            {/* Style Toggle Pill: Vector vs Golden */}
             <div className="absolute top-2 left-2 z-10 flex items-center bg-white border-[2px] border-[#0D0D0D] shadow-[2px_2px_0px_0px_#0D0D0D] p-0.5 font-mono text-[9px] font-bold">
               <button
                 type="button"
@@ -272,12 +309,12 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
               priority
             />
           </div>
-        </div>
+        </motion.div>
 
-        {/* Neo-Brutalist Snowman Mascot tucked at bottom-left of Alpine frame */}
+        {/* Interactive Snowman Mascot */}
         {isWinter && (
           <div className="absolute bottom-2 left-3 sm:bottom-3 sm:left-5 z-20">
-            <NeoSnowman size={82} />
+            <NeoSnowman size={82} interactive />
           </div>
         )}
 
@@ -286,6 +323,7 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.2 }}
+          whileHover={{ y: -3 }}
           onClick={handleCopyCode}
           title={isWinter ? "Click to copy winter dev config" : "Click to copy sarcastic dev config"}
           className={`absolute bottom-3 right-3 sm:bottom-5 sm:right-6 lg:bottom-6 lg:right-6 border-[2.5px] border-[#0D0D0D] p-3.5 sm:p-4 z-20 w-[220px] sm:w-[255px] font-mono text-[10px] sm:text-[11px] leading-tight cursor-pointer transition-colors select-none ${
