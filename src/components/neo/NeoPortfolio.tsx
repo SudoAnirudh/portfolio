@@ -1,5 +1,7 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { portfolioData, Project } from "@/data/portfolio";
 import NeoNavbar from "./NeoNavbar";
 import NeoHero from "./NeoHero";
@@ -7,139 +9,151 @@ import NeoSkillsStrip from "./NeoSkillsStrip";
 import NeoMiddleBento from "./NeoMiddleBento";
 import NeoBottomBento from "./NeoBottomBento";
 import NeoFooter from "./NeoFooter";
-import ProjectModal from "@/components/ProjectModal";
+import HolidayOverlay from "./HolidayOverlay";
+import HolidayStickers from "./HolidayStickers";
+import ProjectModal from "../ProjectModal";
 import AllProjectsModal from "./AllProjectsModal";
 import SkillsModal from "./SkillsModal";
 import CertificationsModal from "./CertificationsModal";
 import ContactModal from "./ContactModal";
 
+const HOLIDAY_STORAGE_KEY = "portfolio-holiday-overlay";
+const HOLIDAY_TICKER =
+  "HOLIDAY EDITION // SAME NEO-BRUTALIST PALETTE // FRAMER MOTION SNOWFALL + DRAGGABLE STICKERS // AI & FULL-STACK ENGINEER // ";
+
 export default function NeoPortfolio() {
   // Modal states
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [currentProjectIndex, setCurrentProjectIndex] = useState<number | null>(null);
   const [isAllProjectsOpen, setIsAllProjectsOpen] = useState(false);
   const [isSkillsOpen, setIsSkillsOpen] = useState(false);
-  const [initialSkillFilter, setInitialSkillFilter] = useState<string | undefined>(undefined);
-  const [isCertificationsOpen, setIsCertificationsOpen] = useState(false);
+  const [isCertsOpen, setIsCertsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
 
-  // Smooth scroll handler
-  const handleScrollTo = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
+  // Holiday overlay state (preserves base color palette)
+  const [holidayEnabled, setHolidayEnabled] = useState<boolean>(true);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(HOLIDAY_STORAGE_KEY);
+      if (saved === "false") {
+        setHolidayEnabled(false);
+      }
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (holidayEnabled) {
+      root.setAttribute("data-theme", "holiday");
+    } else {
+      root.removeAttribute("data-theme");
+    }
+    try {
+      window.localStorage.setItem(HOLIDAY_STORAGE_KEY, String(holidayEnabled));
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }, [holidayEnabled]);
+
+  // Split projects for Bento layout
+  const featuredProjects = portfolioData.projects.slice(0, 3);
+  const moreProjectsCount = Math.max(0, portfolioData.projects.length - 3);
+
+  const handleScrollTo = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
-  // Open / download resume
-  const handleOpenResume = () => {
-    const link = document.createElement("a");
-    link.href = "/Anirudh S.pdf";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.download = "Anirudh S.pdf";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  // Open single project deep-dive modal
-  const handleOpenProjectModal = (project: Project) => {
-    const index = portfolioData.projects.findIndex((p) => p.slug === project.slug);
-    setSelectedProject(project);
-    setCurrentProjectIndex(index !== -1 ? index : 0);
-  };
-
-  // Navigate between projects inside ProjectModal
-  const handleNavigateProject = (direction: "prev" | "next") => {
-    if (currentProjectIndex === null) return;
-    const total = portfolioData.projects.length;
-    const nextIdx =
-      direction === "next"
-        ? (currentProjectIndex + 1) % total
-        : (currentProjectIndex - 1 + total) % total;
-    setCurrentProjectIndex(nextIdx);
-    setSelectedProject(portfolioData.projects[nextIdx]);
-  };
-
-  const handleOpenSkills = (skillName?: string) => {
-    setInitialSkillFilter(skillName);
-    setIsSkillsOpen(true);
-  };
-
   return (
-    <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center">
+    <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center relative">
+      {/* Framer Motion Geometric Snowfall Overlay */}
+      <HolidayOverlay enabled={holidayEnabled} />
+
       {/* Neo-Brutalist Bento Outer Canvas */}
-      <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col">
-        {/* Row 1: Navbar */}
+      <main
+        className={`w-full max-w-[1220px] bg-[#E8E4D9] border-[3px] border-[#0D0D0D] shadow-[8px_8px_0px_#0D0D0D] overflow-hidden relative ${
+          holidayEnabled ? "neo-frame-holiday" : ""
+        }`}
+      >
+        {/* Row 1: Top Navbar */}
         <NeoNavbar
           onOpenContact={() => setIsContactOpen(true)}
-          onOpenSkills={() => handleOpenSkills()}
-          onOpenResearch={() => setIsCertificationsOpen(true)}
-          onScrollTo={handleScrollTo}
+          onNavigate={handleScrollTo}
+          holidayEnabled={holidayEnabled}
+          onToggleHoliday={() => setHolidayEnabled((prev) => !prev)}
         />
 
-        {/* Row 2: Hero Split */}
-        <NeoHero
-          onViewWork={() => handleScrollTo("projects")}
-          onOpenResume={handleOpenResume}
-          onOpenContact={() => setIsContactOpen(true)}
-        />
+        {/* Optional Holiday Status Ticker (uses existing palette tokens) */}
+        {holidayEnabled && (
+          <div className="w-full bg-[#0D0D0D] text-[#FFE600] border-b-[2.5px] border-[#0D0D0D] h-7 flex items-center overflow-hidden select-none">
+            <motion.div
+              className="flex whitespace-nowrap font-mono text-[10px] sm:text-[11px] font-bold tracking-widest uppercase"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+            >
+              <span className="pr-4">{HOLIDAY_TICKER}</span>
+              <span className="pr-4">{HOLIDAY_TICKER}</span>
+            </motion.div>
+          </div>
+        )}
+
+        {/* Row 2: Hero Split + Draggable Holiday Stickers */}
+        <div className="relative">
+          <HolidayStickers enabled={holidayEnabled} />
+          <NeoHero
+            onViewWork={() => handleScrollTo("projects")}
+            onOpenContact={() => setIsContactOpen(true)}
+          />
+        </div>
 
         {/* Row 3: Skills Strip */}
-        <NeoSkillsStrip onOpenSkills={handleOpenSkills} />
+        <NeoSkillsStrip onOpenSkillsModal={() => setIsSkillsOpen(true)} />
 
-        {/* Row 4: Middle Bento (Featured Projects Carousel + Certifications) */}
+        {/* Row 4: Experience + Featured Projects Bento */}
         <NeoMiddleBento
-          onOpenProjectModal={handleOpenProjectModal}
+          featuredProjects={featuredProjects}
+          moreProjectsCount={moreProjectsCount}
+          onSelectProject={(project) => setSelectedProject(project)}
           onOpenAllProjects={() => setIsAllProjectsOpen(true)}
-          onOpenCertifications={() => setIsCertificationsOpen(true)}
         />
 
-        {/* Row 5: Bottom Bento (Experience Timeline + Let's Build CTA) */}
+        {/* Row 5: About + Education + Certifications + Contact CTA */}
         <NeoBottomBento
-          onOpenResume={handleOpenResume}
+          onOpenCerts={() => setIsCertsOpen(true)}
           onOpenContact={() => setIsContactOpen(true)}
         />
 
         {/* Row 6: Footer */}
-        <NeoFooter onOpenContact={() => setIsContactOpen(true)} />
-      </div>
+        <NeoFooter />
+      </main>
 
-      {/* Interactive Modals */}
-      {/* 1. Deep Project Case Study & Live Simulators */}
+      {/* Modals */}
       <ProjectModal
         project={selectedProject}
-        currentIndex={currentProjectIndex}
-        totalProjects={portfolioData.projects.length}
-        onClose={() => {
-          setSelectedProject(null);
-          setCurrentProjectIndex(null);
-        }}
-        onNavigate={handleNavigateProject}
+        onClose={() => setSelectedProject(null)}
       />
 
-      {/* 2. All 9 Projects Archive */}
       <AllProjectsModal
         isOpen={isAllProjectsOpen}
+        projects={portfolioData.projects}
         onClose={() => setIsAllProjectsOpen(false)}
-        onSelectProject={(project) => handleOpenProjectModal(project)}
+        onSelectProject={(project) => setSelectedProject(project)}
       />
 
-      {/* 3. 46+ Technical Skills Archive */}
       <SkillsModal
         isOpen={isSkillsOpen}
         onClose={() => setIsSkillsOpen(false)}
-        initialSkill={initialSkillFilter}
       />
 
-      {/* 4. Certifications, Research Paper & Achievements */}
       <CertificationsModal
-        isOpen={isCertificationsOpen}
-        onClose={() => setIsCertificationsOpen(false)}
+        isOpen={isCertsOpen}
+        onClose={() => setIsCertsOpen(false)}
       />
 
-      {/* 5. Contact Composer Modal */}
       <ContactModal
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
