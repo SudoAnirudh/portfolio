@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useCallback } from "react";
+import React, { useEffect, useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -11,9 +11,12 @@ import {
   AlertCircle,
   Cpu,
   Trophy,
+  Wrench,
 } from "lucide-react";
 import { GithubIcon } from "./neo/SocialIcons";
 import { Project } from "@/data/portfolio";
+import ArchitectureDiagram from "./neo/ArchitectureDiagram";
+import ProjectInteractiveWidget from "./neo/ProjectInteractiveWidget";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -30,6 +33,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onClose,
   onNavigate,
 }) => {
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const [visualMode, setVisualMode] = useState<"art" | "arch">("art");
+
   // Keyboard navigation: Escape to close, Arrow keys to navigate
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -48,6 +54,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     if (project) {
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
+      if (bodyRef.current) {
+        bodyRef.current.scrollTop = 0;
+      }
     }
     return () => {
       document.body.style.overflow = "unset";
@@ -55,15 +64,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     };
   }, [project, handleKeyDown]);
 
-  if (!project) return null;
-
   const currentIdxDisplay =
     typeof currentIndex === "number" ? currentIndex + 1 : 1;
   const totalIdxDisplay = totalProjects || 9;
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 overflow-y-auto">
+      {project && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 md:p-8 overflow-y-auto"
+      >
         {/* Backdrop Scrim */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -132,26 +145,51 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           </div>
 
           {/* Scrollable Body Content */}
-          <div className="p-4 sm:p-6 md:p-8 overflow-y-auto space-y-6">
+          <div ref={bodyRef} className="p-4 sm:p-6 md:p-8 overflow-y-auto space-y-6">
             {/* Top Row: Hero Artwork + Title & Action Strip */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start bg-white border-[2.5px] border-[#0D0D0D] p-4 sm:p-6 shadow-[5px_5px_0px_0px_#0D0D0D]">
-              {/* Left: Project Artwork */}
-              <div className="lg:col-span-5 w-full aspect-[16/10] bg-[#F4F4EE] border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_0px_#0D0D0D] relative overflow-hidden flex items-center justify-center">
-                <Image
-                  src={project.image || "/projects/agentkube.svg"}
-                  alt={project.title}
-                  fill
-                  className="object-cover object-center"
-                  sizes="(max-width: 1024px) 100vw, 400px"
-                  priority
-                />
+              {/* Left: Project Artwork / Architecture Toggle */}
+              <div className="lg:col-span-5 w-full aspect-[16/10] bg-[#FFFDF5] border-[2.5px] border-[#0D0D0D] shadow-[4px_4px_0px_0px_#0D0D0D] relative overflow-hidden flex items-center justify-center">
+                {visualMode === "arch" && project.architectureDiagram ? (
+                  <ArchitectureDiagram type={project.architectureDiagram} />
+                ) : (
+                  <Image
+                    src={project.image || "/projects/agentkube.svg"}
+                    alt={project.title}
+                    fill
+                    className="object-contain object-center"
+                    sizes="(max-width: 1024px) 100vw, 400px"
+                  />
+                )}
+                {project.architectureDiagram && (
+                  <div className="absolute top-2 right-2 z-10 flex items-center bg-white border-[1.8px] border-[#0D0D0D] shadow-[2px_2px_0px_0px_#0D0D0D] p-0.5 font-mono text-[9px] font-black">
+                    <button
+                      type="button"
+                      onClick={() => setVisualMode("art")}
+                      className={`px-1.5 py-0.5 cursor-pointer ${
+                        visualMode === "art" ? "bg-[#B5E635] text-black" : "text-zinc-700 hover:bg-zinc-100"
+                      }`}
+                    >
+                      ART
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setVisualMode("arch")}
+                      className={`px-1.5 py-0.5 cursor-pointer ${
+                        visualMode === "arch" ? "bg-[#6D4AFF] text-white" : "text-zinc-700 hover:bg-zinc-100"
+                      }`}
+                    >
+                      ARCH
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Right: Title, Description, Actions & Tech Stack */}
               <div className="lg:col-span-7 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-[#0D0D0D] tracking-tight leading-none">
+                    <h2 id="project-modal-title" className="font-display text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-[#0D0D0D] tracking-tight leading-none">
                       {project.title}
                     </h2>
                     {project.featured && (
@@ -167,7 +205,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
                 {/* Action Buttons: Live Demo & GitHub */}
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  {project.demo && (
+                  {project.demo && project.demoStatus === "maintenance" ? (
+                    <span
+                      title="Live deployment is currently undergoing scheduled maintenance"
+                      className="bg-[#FFDE59] text-black font-mono font-bold text-xs uppercase px-4 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 select-none"
+                    >
+                      <Wrench className="w-3.5 h-3.5 stroke-[2.5]" />
+                      <span>MAINTENANCE</span>
+                    </span>
+                  ) : project.demo ? (
                     <a
                       href={project.demo}
                       target="_blank"
@@ -177,7 +223,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       <span>LIVE DEMO</span>
                       <ExternalLink className="w-3.5 h-3.5 stroke-[2.5]" />
                     </a>
-                  )}
+                  ) : null}
                   {project.github && (
                     <a
                       href={project.github}
@@ -251,6 +297,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             </div>
 
+            {/* Interactive Widget Slot (ReAct Trace Stepper / RapidFuzz Slider) */}
+            {project.interactiveWidget && (
+              <ProjectInteractiveWidget type={project.interactiveWidget} />
+            )}
+
             {/* Bottom Row: Key Engineering Specifications Bento */}
             {project.specs && project.specs.length > 0 && (
               <div className="bg-white border-[2.5px] border-[#0D0D0D] p-4 sm:p-5 shadow-[5px_5px_0px_0px_#0D0D0D] space-y-3">
@@ -308,6 +359,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           )}
         </motion.div>
       </div>
+      )}
     </AnimatePresence>
   );
 };

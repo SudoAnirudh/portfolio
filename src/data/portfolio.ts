@@ -49,6 +49,19 @@ export interface CertificationItem {
     title: string;
     issuer: string;
     featured?: boolean;
+    url?: string;
+}
+
+export interface ResearchPaper {
+    badge: string;
+    issn: string;
+    title: string;
+    summary: string;
+    author: string;
+    domain: string;
+    latency: string;
+    accuracy: string;
+    url: string;
 }
 
 export interface Experience {
@@ -71,10 +84,13 @@ export interface Project {
     image?: string;
     github: string;
     demo?: string;
+    demoStatus?: "live" | "maintenance";
     featured?: boolean;
     problem?: string;
     approach?: string;
     outcome?: string;
+    architectureDiagram?: "agentkube" | "hirenix" | "react-agent" | "messydata";
+    interactiveWidget?: "react-trace" | "rapidfuzz-slider";
     specs: {
         label: string;
         value: string;
@@ -96,6 +112,7 @@ export interface PortfolioData {
     skills: Skill[];
     projects: Project[];
     certifications: CertificationItem[];
+    researchPaper: ResearchPaper;
     achievements: string[];
     footer: Footer;
 }
@@ -131,11 +148,11 @@ export const portfolioData: PortfolioData = {
     about: {
         title: "About / Identity",
         bio: "I build production-grade AI systems end-to-end — from asynchronous backends and vector search engines to autonomous multi-agent control loops and edge ML deployments. My technical core centers on Python, FastAPI, pgvector, LangChain/ReAct architectures, PyTorch, and TensorFlow Lite. I focus on measurable engineering impact: reducing API latency, eliminating hallucination loops, optimizing token budgets, and shipping clean, maintainable systems.",
-        image: "/profile_anirudh.jpg",
+        image: "/profile_vector.jpg",
         highlights: [
             { label: "DEGREE", value: "B.E. in AI & ML (CGPA: 7.77)", icon: "school" },
             { label: "EXPERIENCE", value: "2 Machine Learning & Android Internships", icon: "work" },
-            { label: "SHIPPED", value: "8 End-to-End AI & Full-Stack Systems", icon: "rocket_launch" }
+            { label: "SHIPPED", value: "9 End-to-End AI & Full-Stack Systems", icon: "rocket_launch" }
         ]
     },
     education: [
@@ -171,7 +188,7 @@ export const portfolioData: PortfolioData = {
     skills: [
         {
             category: "AI & Agentic Systems",
-            items: "Python, FastAPI, pgvector, Supabase, ReAct Control Loops, LangChain, NVIDIA NIM, Groq API, Google Gemini API, ChromaDB, PyTorch"
+            items: "Python, pgvector, ReAct Control Loops, LangChain, NVIDIA NIM, Groq API, Google Gemini API, ChromaDB, PyTorch"
         },
         {
             category: "AI Coding & Agent Tooling",
@@ -179,7 +196,7 @@ export const portfolioData: PortfolioData = {
         },
         {
             category: "Languages & Frameworks",
-            items: "Python, TypeScript, JavaScript, Kotlin, SQL, Next.js, React, Jetpack Compose, Flutter"
+            items: "TypeScript, JavaScript, Kotlin, SQL, Next.js, React, Jetpack Compose, Flutter"
         },
         {
             category: "Backend & Databases",
@@ -187,7 +204,7 @@ export const portfolioData: PortfolioData = {
         },
         {
             category: "Edge ML & Mobile",
-            items: "TensorFlow Lite, MobileNetV3, Android Native (Kotlin), Flutter"
+            items: "TensorFlow Lite, MobileNetV3, Android Native (Kotlin)"
         },
         {
             category: "Tools & Infrastructure",
@@ -205,6 +222,7 @@ export const portfolioData: PortfolioData = {
             approach: "Engineered an async task engine on AWS EKS using FastAPI, Celery, and Redis, automated GitOps delivery via Argo CD, and integrated Prometheus/Grafana telemetry.",
             outcome: "Achieved 100% test pass rate (35/35), sub-15ms task enqueue response times, and sub-30s HPA worker auto-scaling under load.",
             image: "/projects/agentkube.svg",
+            architectureDiagram: "agentkube",
             github: "https://github.com/SudoAnirudh/AgentKube",
             specs: [
                 { label: "Architecture", value: "FastAPI + Celery + K8s" },
@@ -225,8 +243,10 @@ export const portfolioData: PortfolioData = {
             approach: "Built an async FastAPI backend ingesting Resume PDF, GitHub repository histories, and LinkedIn profiles into a unified candidate representation with hybrid pgvector search (<200ms API response).",
             outcome: "Integrated a GitHub Production Index (GPI) algorithm evaluating code quality, and a voice-enabled real-time interview evaluation engine powered by Groq LLaMA 3.",
             image: "/projects/hirenix.svg",
+            architectureDiagram: "hirenix",
             github: "https://github.com/SudoAnirudh/Hirenix",
             demo: "https://hirenix-frontend.vercel.app/",
+            demoStatus: "maintenance",
             specs: [
                 { label: "Architecture", value: "Next.js + FastAPI" },
                 { label: "Vector Search", value: "Supabase pgvector" },
@@ -246,6 +266,8 @@ export const portfolioData: PortfolioData = {
             approach: "Engineered a multi-step ReAct framework from scratch featuring modular components: Planner, Orchestrator, Tool Router, Working Memory, and Evaluator with budget-capped state backtracking.",
             outcome: "Evaluated against a 10-task benchmark suite: logged 41 self-correction events and reduced unverified/hallucinated answers from 5/10 to 0/10.",
             image: "/projects/self_correcting_agent.svg",
+            architectureDiagram: "react-agent",
+            interactiveWidget: "react-trace",
             github: "https://github.com/SudoAnirudh/Self_Correcting_Agent",
             specs: [
                 { label: "Control Loop", value: "ReAct Architecture From Scratch" },
@@ -266,6 +288,8 @@ export const portfolioData: PortfolioData = {
             approach: "Engineered an idempotent ETL pipeline with tiered entity resolution combining exact key matching with C++ accelerated RapidFuzz fuzzy similarity scoring to generate a golden record.",
             outcome: "Executed 518 automatic profile merges with a 20-record manual triage queue, Streamlit lineage observability dashboard, and automated GitHub Actions CI/CD tests.",
             image: "/projects/messy_data.svg",
+            architectureDiagram: "messydata",
+            interactiveWidget: "rapidfuzz-slider",
             github: "https://github.com/SudoAnirudh/MessyData",
             specs: [
                 { label: "Entity Resolution", value: "RapidFuzz Tiered Matching" },
@@ -362,8 +386,19 @@ export const portfolioData: PortfolioData = {
         { title: "Artificial Intelligence", issuer: "Certiport, Pearson", featured: false },
         { title: "Neo4j Certified Professional", issuer: "Neo4j", featured: false }
     ],
+    researchPaper: {
+        badge: "JETIR 2025 · VOLUME 12, ISSUE 5",
+        issn: "2349-5162",
+        title: "Multilingual Offline Cattle Disease Diagnosis using Quantized Edge Neural Networks & On-Device Vision Systems",
+        summary: "Authored comprehensive research on deploying INT8 post-training quantized MobileNetV3 models to rural mobile devices with zero network connectivity. Delivered sub-50ms inference latency with 94.2% diagnostic accuracy on epidermal cattle lesions, coupled with multilingual voice assistance in Kannada, Hindi, and English.",
+        author: "Anirudh S",
+        domain: "Edge ML & Quantization",
+        latency: "< 50ms INT8",
+        accuracy: "94.2%",
+        url: "https://www.jetir.org/view.php?paper=JETIRGX06137"
+    },
     achievements: [
-        "Merged 5+ open-source pull requests across high-impact repositories during GSSoC ’25 and Hacktoberfest 2025",
+        "Merged 11 external open-source pull requests across 5 repositories (including GSSoC ’25, Hacktoberfest 2025, and tensorpass/aiconnect)",
         "Selected for the Student Leadership Team at USAII Global AI Hackathon 2026, coordinating communications for 100+ participants"
     ],
     footer: {

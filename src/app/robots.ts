@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://portfolio-blue-five-10.vercel.app/sitemap.xml',
+    sitemap: 'https://sudoanirudh.vercel.app/sitemap.xml',
   };
 }

@@ -2,6 +2,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { portfolioData } from "@/data/portfolio";
 
 interface NeoSkillsStripProps {
   onOpenSkills: (initialSkill?: string) => void;
@@ -10,6 +11,14 @@ interface NeoSkillsStripProps {
 export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
   onOpenSkills,
 }) => {
+  const uniqueSkillCount = new Set(
+    portfolioData.skills.flatMap((c) =>
+      c.items
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  ).size;
   const featuredSkills = [
     {
       name: "Python",
@@ -142,8 +151,8 @@ export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
           <span className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight">
             SKILLS
           </span>
-          <span className="font-mono text-[10px] text-white/80 uppercase font-medium">
-            46 TECH ASSETS
+          <span className="font-mono text-[10px] text-white uppercase font-semibold">
+            {uniqueSkillCount} TECH ASSETS
           </span>
         </div>
         <div className="w-9 h-9 rounded-none bg-white text-[#6D4AFF] border-[2px] border-[#0D0D0D] flex items-center justify-center shadow-[2.5px_2.5px_0px_0px_#0D0D0D] group-hover:translate-x-0.5 transition-transform">
@@ -151,8 +160,8 @@ export const NeoSkillsStrip: React.FC<NeoSkillsStripProps> = ({
         </div>
       </motion.button>
 
-      {/* Interactive Tech Tiles Row (matching reference photo style) */}
-      <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x-[2.5px] divide-y-[2.5px] sm:divide-y-0 divide-[#0D0D0D]">
+      {/* Interactive Tech Tiles Row (consistent borders at 2x3, 3x2, and 6x1) */}
+      <div className="flex-1 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[2.5px] bg-[#0D0D0D]">
         {featuredSkills.map((skill, index) => (
           <motion.div
             key={index}

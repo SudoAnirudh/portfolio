@@ -1,0 +1,74 @@
+# Anirudh S — Full Technical Dossier (llms-full.txt)
+
+- Name: Anirudh S
+- Role: AI/ML Engineer | Generative AI & Agentic Systems
+- Location: Kozhikode, Kerala, India (Open to Relocate & Remote)
+- Email: anirudhsudheer@gmail.com
+- Phone: +91 95391 02851
+- Portfolio: https://sudoanirudh.vercel.app/
+- Resume PDF: https://sudoanirudh.vercel.app/Anirudh%20S.pdf
+- GitHub: https://github.com/SudoAnirudh
+- LinkedIn: https://linkedin.com/in/sudoanirudh
+- X: https://x.com/SudoAnirudh
+
+## Education
+- B.E. in Artificial Intelligence & Machine Learning, Srinivas Institute of Technology, Mangalore (2022–2026) — CGPA: 7.77
+
+## Experience
+### MindMatrix — Android App Development Intern (Generative AI) (Feb 2026 – May 2026)
+- Architected Nimma-Guru in Kotlin & Jetpack Compose connecting students with verified local mentors.
+- Integrated Google Gemini 2.0 Flash for AI mentor matching, voice query assistance, and multi-dialect indexing.
+- Built scalable Firebase real-time sync and session scheduling across 10+ Material 3 screens.
+
+### HeproAI — AI/ML Intern (Jan 2026 – Mar 2026)
+- Engineered a multi-dimensional student analytics engine tracking Academic, Wellness, and Career Readiness across 200+ profiles with sub-100ms inference latency.
+- Applied K-Means clustering for behavioral cohort segmentation to pinpoint risk indicators and automate mentor interventions.
+- Built interactive dashboards in Power BI and Python.
+
+## Projects (9 Total: 4 Flagship, 5 Archive)
+
+### Flagship
+1. **AgentKube** — https://github.com/SudoAnirudh/AgentKube
+   - Stack: Python, FastAPI, Kubernetes, Docker, Terraform, Argo CD, Prometheus, Grafana, Redis, Celery
+   - Metrics: 100% test pass rate (35/35), <15ms task enqueue, sub-30s HPA auto-scaling (3→8 workers)
+2. **Hirenix** — https://github.com/SudoAnirudh/Hirenix (Live demo: https://hirenix-frontend.vercel.app/ — currently scheduled maintenance)
+   - Stack: Next.js, FastAPI, Groq API, NVIDIA NIM, Supabase, pgvector, Docker
+   - Metrics: <200ms indexing response; hybrid pgvector semantic resume search + GitHub Production Index (GPI) + Groq LLaMA 3 interview simulator
+3. **Self-Correcting ReAct Agent** — https://github.com/SudoAnirudh/Self_Correcting_Agent
+   - Stack: Python, ReAct Architecture, NVIDIA NIM, Groq API, Pytest
+   - Metrics: 10-task benchmark suite; 41 self-correction events; unverified/hallucinated answers reduced from 5/10 to 0/10
+4. **MessyData** — https://github.com/SudoAnirudh/MessyData
+   - Stack: Python, FastAPI, PostgreSQL, SQLAlchemy, RapidFuzz, Docker Compose, Streamlit
+   - Metrics: 518 auto-merged profiles, 20 manual triage records, lineage observability dashboard, GitHub Actions CI/CD
+
+### Archive
+5. **Nimma-Guru** — https://github.com/SudoAnirudh/Nimma-Guru (Kotlin, Jetpack Compose, Google Gemini 2.0, Firebase)
+6. **PashuSwasthya** — https://github.com/SudoAnirudh/PashuSwasthya (Flutter, TensorFlow Lite INT8, MobileNetV3, Python — 100% offline, <50ms on-device)
+7. **AI Career CoPilot** — https://github.com/SudoAnirudh/AI_Career_CoPilot (FastAPI, Celery, Redis, ChromaDB, NVIDIA NIM, Next.js)
+8. **CNN Visualizer** — https://github.com/SudoAnirudh/CNN-VISUALIZER (Python, TensorFlow, Keras, Streamlit — layer feature map inspection)
+9. **Community Connect** — https://github.com/SudoAnirudh/Community_Connect (Flutter, React, Firebase Auth, Supabase RLS)
+
+## Skills (42 Unique)
+- AI & Agentic Systems: Python, pgvector, ReAct Control Loops, LangChain, NVIDIA NIM, Groq API, Google Gemini API, ChromaDB, PyTorch
+- AI Coding & Agent Tooling: Cursor, Claude Code, Antigravity, OpenAI Codex, Gemini CLI, Hermes, OpenClaw
+- Languages & Frameworks: TypeScript, JavaScript, Kotlin, SQL, Next.js, React, Jetpack Compose, Flutter
+- Backend & Databases: FastAPI, Celery, Redis, PostgreSQL, SQLAlchemy, Supabase, Firebase, Docker, RapidFuzz
+- Edge ML & Mobile: TensorFlow Lite, MobileNetV3, Android Native (Kotlin)
+- Tools & Infrastructure: Git, GitHub Actions, Docker Compose, Streamlit, Linux, Vercel
+
+## Research Publication
+- Title: Multilingual Offline Cattle Disease Diagnosis using Quantized Edge Neural Networks & On-Device Vision Systems
+- Journal: JETIR 2025, Volume 12, Issue 5 (ISSN: 2349-5162)
+- Metrics: INT8 MobileNetV3, <50ms latency, 94.2% diagnostic accuracy
+- URL: https://www.jetir.org/view.php?paper=JETIRGX06137
+
+## Certifications
+- Deep Learning With TensorFlow — IBM
+- Machine Learning With Python — IBM
+- Introduction to Generative AI — Google Cloud
+- Artificial Intelligence — Certiport, Pearson
+- Neo4j Certified Professional — Neo4j
+
+## Open Source & Achievements
+- Merged 11 external open-source pull requests across 5 repositories (including GSSoC ’25, Hacktoberfest 2025, and `tensorpass/aiconnect`).
+- Selected for the Student Leadership Team at USAII Global AI Hackathon 2026 (100+ participants).

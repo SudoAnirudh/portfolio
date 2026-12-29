@@ -58,8 +58,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const handleCopyEmail = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(portfolioData.personal.email);
@@ -108,7 +106,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contact-modal-title"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -126,11 +128,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           <div className="bg-[#6D4AFF] text-white border-b-[2.5px] border-[#0D0D0D] p-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
               <Mail className="w-5 h-5" />
-              <span className="font-display text-base sm:text-lg font-black uppercase tracking-tight">
+              <span id="contact-modal-title" className="font-display text-base sm:text-lg font-black uppercase tracking-tight">
                 GET IN TOUCH // SEND A MESSAGE
               </span>
             </div>
             <motion.button
+              type="button"
+              aria-label="Close Contact Modal"
               whileHover={{ rotate: 90 }}
               whileTap={{ scale: 0.9 }}
               onClick={onClose}
@@ -202,10 +206,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="space-y-1">
-                    <label className="font-mono text-xs font-bold text-zinc-800 uppercase block">
+                    <label htmlFor="contact-name" className="font-mono text-xs font-bold text-zinc-800 uppercase block">
                       YOUR NAME *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       value={formData.name}
@@ -217,10 +222,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                   {/* Email */}
                   <div className="space-y-1">
-                    <label className="font-mono text-xs font-bold text-zinc-800 uppercase block">
+                    <label htmlFor="contact-email" className="font-mono text-xs font-bold text-zinc-800 uppercase block">
                       YOUR EMAIL *
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       value={formData.email}
@@ -233,10 +239,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                 {/* Subject */}
                 <div className="space-y-1">
-                  <label className="font-mono text-xs font-bold text-zinc-800 uppercase block">
+                  <label htmlFor="contact-subject" className="font-mono text-xs font-bold text-zinc-800 uppercase block">
                     SUBJECT
                   </label>
                   <input
+                    id="contact-subject"
                     type="text"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -247,10 +254,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
                 {/* Message */}
                 <div className="space-y-1">
-                  <label className="font-mono text-xs font-bold text-zinc-800 uppercase block">
+                  <label htmlFor="contact-message" className="font-mono text-xs font-bold text-zinc-800 uppercase block">
                     MESSAGE *
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={5}
                     value={formData.message}
@@ -285,6 +293,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           </div>
         </motion.div>
       </motion.div>
+      )}
     </AnimatePresence>
   );
 };

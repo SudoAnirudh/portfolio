@@ -2,9 +2,10 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
-import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink, Award, CheckCircle2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, ExternalLink, Award, CheckCircle2, Wrench } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { portfolioData, Project } from "@/data/portfolio";
+import ArchitectureDiagram from "./ArchitectureDiagram";
 
 interface NeoMiddleBentoProps {
   onOpenProjectModal: (project: Project) => void;
@@ -21,6 +22,7 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
   const featuredProjects = portfolioData.projects.filter(p => p.featured);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState<number>(0);
+  const [visualMode, setVisualMode] = useState<"art" | "arch">("art");
 
   const activeProject = featuredProjects[currentIndex] || featuredProjects[0];
 
@@ -106,7 +108,7 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
 
           {/* Project Carousel Slide */}
           <div className="relative overflow-hidden min-h-[380px]">
-            <AnimatePresence custom={direction} mode="wait">
+            <AnimatePresence custom={direction} mode="popLayout" initial={false}>
               <motion.div
                 key={activeProject.slug}
                 custom={direction}
@@ -114,17 +116,20 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                 initial="enter"
                 animate="center"
                 exit="exit"
-                className="space-y-4"
+                className="space-y-4 w-full"
               >
-                {/* Visual Box with Pink Border Frame (matching the photo) */}
+                {/* Visual Box with Pink Border Frame */}
                 <div className="border-[2.5px] border-[#0D0D0D] bg-[#FF7A9E] p-3 sm:p-4 relative shadow-[5px_5px_0px_0px_#0D0D0D] overflow-hidden">
                   <div className="aspect-[16/9] relative bg-[#FFFDF5] border-[2.2px] border-[#0D0D0D] overflow-hidden flex items-center justify-center group shadow-[2px_2px_0px_0px_#0D0D0D]">
-                    {activeProject.image ? (
+                    {visualMode === "arch" && activeProject.architectureDiagram ? (
+                      <ArchitectureDiagram type={activeProject.architectureDiagram} />
+                    ) : activeProject.image ? (
                       <Image
                         src={activeProject.image}
                         alt={activeProject.title}
                         fill
-                        className="object-cover object-center filter contrast-105 group-hover:scale-[1.02] transition-transform duration-300"
+                        priority={currentIndex === 0}
+                        className="object-contain object-center group-hover:scale-[1.02] transition-transform duration-300"
                         sizes="(max-width: 1024px) 100vw, 65vw"
                       />
                     ) : (
@@ -138,6 +143,29 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                     <div className="absolute top-2.5 left-2.5 bg-[#6D4AFF] text-white border-[1.5px] border-black px-2 py-0.5 font-mono text-[10px] font-bold uppercase shadow-[1.5px_1.5px_0px_0px_#0D0D0D] z-10">
                       FLAGSHIP // 0{currentIndex + 1}
                     </div>
+                    {/* ART | ARCH Toggle */}
+                    {activeProject.architectureDiagram && (
+                      <div className="absolute top-2.5 right-2.5 z-10 flex items-center bg-white border-[2px] border-[#0D0D0D] shadow-[2px_2px_0px_0px_#0D0D0D] p-0.5 font-mono text-[9px] font-black">
+                        <button
+                          type="button"
+                          onClick={() => setVisualMode("art")}
+                          className={`px-2 py-0.5 cursor-pointer transition-colors ${
+                            visualMode === "art" ? "bg-[#B5E635] text-black" : "text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                        >
+                          ART
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setVisualMode("arch")}
+                          className={`px-2 py-0.5 cursor-pointer transition-colors ${
+                            visualMode === "arch" ? "bg-[#6D4AFF] text-white" : "text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                        >
+                          ARCH
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -191,7 +219,15 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                       </motion.a>
                     )}
 
-                    {activeProject.demo && (
+                    {activeProject.demo && activeProject.demoStatus === "maintenance" ? (
+                      <span
+                        title="Live deployment is currently undergoing scheduled maintenance"
+                        className="bg-[#FFDE59] text-[#0D0D0D] font-mono font-bold text-xs uppercase px-3 py-2 border-[2px] border-[#0D0D0D] shadow-[3px_3px_0px_0px_#0D0D0D] inline-flex items-center gap-1.5 select-none"
+                      >
+                        <Wrench className="w-3.5 h-3.5 stroke-[2.5]" />
+                        <span>MAINTENANCE</span>
+                      </span>
+                    ) : activeProject.demo ? (
                       <motion.a
                         whileHover={{ x: -1, y: -1 }}
                         whileTap={{ x: 2, y: 2 }}
@@ -203,7 +239,7 @@ export const NeoMiddleBento: React.FC<NeoMiddleBentoProps> = ({
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>LIVE DEMO</span>
                       </motion.a>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </motion.div>

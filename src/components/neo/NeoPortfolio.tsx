@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { portfolioData, Project } from "@/data/portfolio";
 import NeoNavbar from "./NeoNavbar";
 import NeoHero from "./NeoHero";
@@ -68,6 +69,7 @@ export default function NeoPortfolio() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="w-full min-h-screen py-4 sm:py-8 px-2 sm:px-4 md:px-6 flex flex-col items-center justify-center">
       {/* Neo-Brutalist Bento Outer Canvas */}
       <div className="w-full max-w-6xl bg-white border-[3px] border-[#0D0D0D] rounded-2xl sm:rounded-3xl shadow-[8px_8px_0px_0px_#0D0D0D] sm:shadow-[10px_10px_0px_0px_#0D0D0D] overflow-hidden flex flex-col">
@@ -145,5 +147,6 @@ export default function NeoPortfolio() {
         onClose={() => setIsContactOpen(false)}
       />
     </div>
+    </MotionConfig>
   );
 }
