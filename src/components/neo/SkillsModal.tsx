@@ -74,11 +74,12 @@ const skillDetails: Record<string, string> = {
 };
 
 const categoryIcons: Record<string, React.ReactNode> = {
-  "AI & Machine Learning": <Cpu className="w-4 h-4 text-[#B5E635]" />,
+  "AI & Agentic Systems": <Cpu className="w-4 h-4 text-[#6D4AFF]" />,
+  "AI Coding & Agent Tooling": <Wrench className="w-4 h-4 text-[#B5E635]" />,
   "Languages & Frameworks": <Code2 className="w-4 h-4 text-[#38BDF8]" />,
   "Backend & Databases": <Database className="w-4 h-4 text-[#6D4AFF]" />,
   "Edge ML & Mobile": <Smartphone className="w-4 h-4 text-[#FF7A9E]" />,
-  "Tools & Infrastructure": <Wrench className="w-4 h-4 text-[#B5E635]" />
+  "Tools & Infrastructure": <Wrench className="w-4 h-4 text-[#0D0D0D]" />
 };
 
 export const SkillsModal: React.FC<SkillsModalProps> = ({
@@ -109,7 +110,14 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  const uniqueSkillCount = new Set(
+    portfolioData.skills.flatMap((c) =>
+      c.items
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  ).size;
 
   const queryTokens = searchQuery
     .toLowerCase()
@@ -141,7 +149,11 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="skills-modal-title"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -158,11 +170,13 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
           {/* Header */}
           <div className="bg-[#6D4AFF] text-white border-b-[2.5px] border-[#0D0D0D] p-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <span className="font-display text-base sm:text-lg font-black uppercase tracking-tight">
-                TECHNICAL SKILLS &amp; ARCHITECTURAL ASSETS (46)
+              <span id="skills-modal-title" className="font-display text-base sm:text-lg font-black uppercase tracking-tight">
+                TECHNICAL SKILLS &amp; ARCHITECTURAL ASSETS ({uniqueSkillCount})
               </span>
             </div>
             <motion.button
+              type="button"
+              aria-label="Close Skills Modal"
               whileHover={{ rotate: 90 }}
               whileTap={{ scale: 0.9 }}
               onClick={onClose}
@@ -173,7 +187,7 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
           </div>
 
           {/* Filter Bar */}
-          <div className="p-4 sm:p-5 border-b-[2px] border-[#0D0D0D] bg-zinc-50 flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="p-4 sm:p-5 border-b-[2px] border-[#0D0D0D] bg-zinc-50 flex flex-col gap-3 shrink-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <button
                 onClick={() => setSelectedCategory("ALL")}
@@ -201,13 +215,14 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
             </div>
 
             {/* Search Input with Clear Button */}
-            <div className="relative min-w-[240px] flex-1 sm:flex-initial">
+            <div className="relative w-full md:w-96">
               <Search className="w-4 h-4 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
+                aria-label="Search skills"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search all 46 skills &amp; usage..."
+                placeholder={`Search all ${uniqueSkillCount} skills & usage...`}
                 className="w-full bg-white border-[2px] border-[#0D0D0D] pl-8 pr-8 py-1.5 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-[#6D4AFF] shadow-[2px_2px_0px_0px_#0D0D0D]"
               />
               {searchQuery && (
@@ -236,7 +251,7 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
                   }}
                   className="px-4 py-2 bg-[#B5E635] text-black border-[2px] border-[#0D0D0D] font-mono text-xs font-black uppercase shadow-[3px_3px_0px_0px_#0D0D0D] hover:bg-lime-400 active:shadow-none transition-all cursor-pointer"
                 >
-                  CLEAR SEARCH (VIEW ALL 46)
+                  CLEAR SEARCH (VIEW ALL {uniqueSkillCount})
                 </button>
               </div>
             ) : (
@@ -291,6 +306,7 @@ export const SkillsModal: React.FC<SkillsModalProps> = ({
           </div>
         </motion.div>
       </motion.div>
+      )}
     </AnimatePresence>
   );
 };

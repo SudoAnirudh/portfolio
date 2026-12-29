@@ -1,0 +1,24 @@
+# Anirudh S — AI/ML Engineer | Generative AI & Agentic Systems
+
+> Portfolio: https://sudoanirudh.vercel.app/
+> Location: Kozhikode, Kerala, India (Open to Relocate & Remote)
+> Email: anirudhsudheer@gmail.com
+> GitHub: https://github.com/SudoAnirudh
+> LinkedIn: https://linkedin.com/in/sudoanirudh
+> X: https://x.com/SudoAnirudh
+> Full Machine-Readable Profile: https://sudoanirudh.vercel.app/llms-full.txt
+
+## Summary
+AI/ML Engineer (B.E. in AI & ML, Srinivas Institute of Technology, 2022–2026, CGPA 7.77) specializing in autonomous agentic workflows, production GenAI backends (FastAPI, pgvector, Celery/Redis, Kubernetes), and INT8 edge ML systems.
+
+## Flagship Projects
+- [AgentKube](https://github.com/SudoAnirudh/AgentKube): Kubernetes multi-agent AI execution platform (FastAPI, Celery, Redis, Argo CD, Terraform, Prometheus/Grafana). 35/35 tests passing, <15ms task enqueue, 3→8 HPA auto-scaling.
+- [Hirenix](https://github.com/SudoAnirudh/Hirenix): Full-stack AI career intelligence platform (Next.js, FastAPI, Supabase pgvector, Groq LLaMA 3, NVIDIA NIM). <200ms indexing response. *(Live demo temporarily in scheduled maintenance.)*
+- [Self-Correcting ReAct Agent](https://github.com/SudoAnirudh/Self_Correcting_Agent): Autonomous ReAct control loop from scratch with evaluator & budget-capped backtracking. 41 self-correction events; reduced unverified answers from 5/10 to 0/10.
+- [MessyData](https://github.com/SudoAnirudh/MessyData): Idempotent multi-source ETL & RapidFuzz tiered entity resolution engine. 518 auto merges / 20 manual triage records, Streamlit lineage dashboard, Docker/GitHub Actions CI/CD.
+
+## Research Publication
+- [Multilingual Offline Cattle Disease Diagnosis using Quantized Edge Neural Networks & On-Device Vision Systems](https://www.jetir.org/view.php?paper=JETIRGX06137) — JETIR 2025, Vol. 12, Issue 5 (ISSN: 2349-5162). INT8 MobileNetV3, <50ms inference, 94.2% accuracy.
+
+## Open Source
+- 11 merged external pull requests across 5 repositories (GSSoC ’25, Hacktoberfest 2025, and `tensorpass/aiconnect`).

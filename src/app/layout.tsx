@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo_Black, Space_Grotesk, VT323, Pacifico } from "next/font/google"; // Import fonts
+import { Archivo_Black, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -15,19 +15,8 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const vt323 = VT323({
-  weight: "400",
-  variable: "--font-pixel",
-  subsets: ["latin"],
-});
-
-const pacifico = Pacifico({
-  weight: "400",
-  variable: "--font-cursive",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sudoanirudh.vercel.app"),
   title: "Anirudh S | AI/ML & Agentic Systems Engineer",
   description: "Building Autonomous Agentic Workflows, Production GenAI Backends (FastAPI & pgvector), and Edge Machine Learning Systems.",
   keywords: [
@@ -67,7 +56,7 @@ export const metadata: Metadata = {
     description: "Explore production-grade AI systems, multi-agent frameworks, FastAPI backends, and edge ML applications built by Anirudh S.",
     images: [
       {
-        url: "/profile_anirudh.jpg",
+        url: "/profile_vector.jpg",
         width: 1200,
         height: 630,
         alt: "Anirudh S | AI/ML & Agentic Systems Engineer Portfolio",
@@ -78,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anirudh S | AI/ML & Agentic Systems Engineer",
     description: "Building Autonomous Agentic Workflows, Production GenAI Backends (FastAPI & pgvector), and Edge Machine Learning Systems.",
-    images: ["/profile_anirudh.jpg"],
+    images: ["/profile_vector.jpg"],
     creator: "@SudoAnirudh",
   },
   verification: {
@@ -91,7 +80,7 @@ const jsonLd = {
   "@type": "Person",
   name: "Anirudh S",
   url: "https://sudoanirudh.vercel.app/",
-  image: "https://sudoanirudh.vercel.app/profile_anirudh.jpg",
+  image: "https://sudoanirudh.vercel.app/profile_vector.jpg",
   jobTitle: "AI/ML Engineer | Generative AI & Agentic Systems",
   alumniOf: {
     "@type": "EducationalOrganization",
@@ -125,13 +114,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet" />
-      </head>
+      <head />
       <body
-        className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${vt323.variable} ${pacifico.variable} bg-[#F4F4EE] font-body text-zinc-900 overflow-x-hidden p-2 sm:p-4 md:p-6 lg:p-8`}
+        className={`${archivoBlack.variable} ${spaceGrotesk.variable} bg-[#F4F4EE] font-body text-zinc-900 overflow-x-hidden p-2 sm:p-4 md:p-6 lg:p-8`}
         suppressHydrationWarning
       >
         <div className="fixed inset-0 pointer-events-none opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-50"></div>

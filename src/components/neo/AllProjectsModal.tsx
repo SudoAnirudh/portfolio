@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Search, ArrowRight, ExternalLink } from "lucide-react";
+import { X, Search, ArrowRight, ExternalLink, Wrench } from "lucide-react";
 import { GithubIcon } from "./SocialIcons";
 import { portfolioData, Project } from "@/data/portfolio";
 
@@ -36,8 +36,6 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   const filteredProjects = portfolioData.projects.filter((p) => {
     const matchesCat =
       selectedCategory === "ALL" || p.category?.includes(selectedCategory);
@@ -51,7 +49,11 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
 
   return (
     <AnimatePresence>
+      {isOpen && (
       <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="all-projects-modal-title"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -68,11 +70,13 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
           {/* Header */}
           <div className="bg-[#B5E635] border-b-[2.5px] border-[#0D0D0D] p-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <span className="font-display text-base sm:text-lg font-black uppercase text-[#0D0D0D] tracking-tight">
+              <span id="all-projects-modal-title" className="font-display text-base sm:text-lg font-black uppercase text-[#0D0D0D] tracking-tight">
                 ALL PROJECTS ARCHIVE ({portfolioData.projects.length})
               </span>
             </div>
             <motion.button
+              type="button"
+              aria-label="Close All Projects Modal"
               whileHover={{ rotate: 90 }}
               whileTap={{ scale: 0.9 }}
               onClick={onClose}
@@ -198,7 +202,14 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                           <GithubIcon className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.demo && (
+                      {project.demo && project.demoStatus === "maintenance" ? (
+                        <span
+                          className="w-7 h-7 bg-[#FFDE59] border border-[#0D0D0D] flex items-center justify-center text-[#0D0D0D]"
+                          title="Scheduled Maintenance"
+                        >
+                          <Wrench className="w-3.5 h-3.5" />
+                        </span>
+                      ) : project.demo ? (
                         <a
                           href={project.demo}
                           target="_blank"
@@ -208,7 +219,7 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
-                      )}
+                      ) : null}
                     </div>
                   </div>
                 </div>
@@ -217,6 +228,7 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
           </div>
         </motion.div>
       </motion.div>
+      )}
     </AnimatePresence>
   );
 };

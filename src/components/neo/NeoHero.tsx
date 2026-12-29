@@ -19,6 +19,7 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
 }) => {
   const [copiedCode, setCopiedCode] = useState(false);
   const [photoStyle, setPhotoStyle] = useState<"vector" | "golden">("vector");
+  const [cardMode, setCardMode] = useState<"vibe" | "trace">("vibe");
 
   const photoSources = {
     vector: "/profile_vector.jpg",
@@ -33,9 +34,17 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
   sleep: null // 404 not found
 };`;
 
+  const traceSnippet = `{
+  "agent": "react_loop_v1",
+  "event": "429_rate_limit",
+  "fallback": "groq → nvidia_nim",
+  "fixes_logged": 41,
+  "unverified": "0/10 PASS"
+}`;
+
   const handleCopyCode = () => {
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(codeSnippet);
+      navigator.clipboard.writeText(cardMode === "vibe" ? codeSnippet : traceSnippet);
       setCopiedCode(true);
       setTimeout(() => setCopiedCode(false), 2000);
     }
@@ -203,43 +212,77 @@ export const NeoHero: React.FC<NeoHeroProps> = ({
             <Image
               src={photoSources[photoStyle] || "/profile_vector.jpg"}
               alt="Anirudh S"
-              fill
-              className="object-cover object-center filter contrast-105"
-              sizes="(max-width: 768px) 256px, 288px"
+              width={288}
+              height={360}
+              quality={80}
+              className="w-full h-full object-cover object-center filter contrast-105"
+              sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
               priority
             />
           </div>
         </div>
 
-        {/* Layer 3: Sarcastic Neo-Brutalist Dev Card - anchored at the bottom right of the coral frame */}
+        {/* Layer 3: Toggleable Dev / Live ReAct Trace Card */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.2 }}
           onClick={handleCopyCode}
-          title="Click to copy sarcastic dev config"
-          className="absolute bottom-3 right-3 sm:bottom-5 sm:right-6 lg:bottom-6 lg:right-6 bg-[#6D4AFF] text-white border-[2.5px] border-[#0D0D0D] shadow-[6px_6px_0px_0px_#0D0D0D] p-3.5 sm:p-4 z-20 w-[225px] sm:w-[255px] font-mono text-[10px] sm:text-[11px] leading-tight cursor-pointer hover:bg-violet-700 transition-colors select-none"
+          title={cardMode === "vibe" ? "Click to copy dev config" : "Click to copy ReAct trace JSON"}
+          className="absolute bottom-3 right-3 sm:bottom-5 sm:right-6 lg:bottom-6 lg:right-6 bg-[#6D4AFF] text-white border-[2.5px] border-[#0D0D0D] shadow-[6px_6px_0px_0px_#0D0D0D] p-3.5 sm:p-4 z-20 w-[235px] sm:w-[270px] font-mono text-[10px] sm:text-[11px] leading-tight cursor-pointer hover:bg-violet-700 transition-colors select-none"
         >
-          <div className="flex items-center justify-between pb-1 border-b border-white/20 mb-1.5">
-            <span className="text-[9px] text-[#B5E635] font-black uppercase tracking-wider flex items-center gap-1">
-              <span>🔥</span> BRAIN_DUMP.TS
-            </span>
-            <span className="text-zinc-300 hover:text-white">
+          <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/20 mb-1.5">
+            <div
+              className="flex items-center gap-1"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setCardMode("vibe")}
+                className={`px-1.5 py-0.5 text-[9px] font-black uppercase border border-black cursor-pointer transition-colors ${
+                  cardMode === "vibe" ? "bg-[#B5E635] text-black" : "bg-black/30 text-white/80 hover:bg-black/50"
+                }`}
+              >
+                VIBE.TS
+              </button>
+              <button
+                type="button"
+                onClick={() => setCardMode("trace")}
+                className={`px-1.5 py-0.5 text-[9px] font-black uppercase border border-black cursor-pointer transition-colors ${
+                  cardMode === "trace" ? "bg-[#FFDE59] text-black" : "bg-black/30 text-white/80 hover:bg-black/50"
+                }`}
+              >
+                TRACE.JSON
+              </button>
+            </div>
+            <span className="text-zinc-200 hover:text-white shrink-0">
               {copiedCode ? <Check className="w-3.5 h-3.5 text-[#B5E635]" /> : <Copy className="w-3 h-3" />}
             </span>
           </div>
-          <pre className="overflow-hidden font-mono whitespace-pre-wrap leading-relaxed">
-            <span className="text-[#B5E635]">&gt; const</span> dev_mode = &#123;
-            <br />  vibe: <span className="text-[#FF7A9E]">&apos;caffeinated™&apos;</span>,
-            <br />  bugs: <span className="text-[#FF7A9E]">&apos;personality&apos;</span>,
-            <br />  tested: <span className="text-[#B5E635]">&apos;localhost:3000&apos;</span>,
-            <br />  deploy: <span className="text-[#FFDE59]">&apos;push --force 🚀&apos;</span>,
-            <br />  sleep: <span className="text-[#FF7A9E]">null</span> <span className="text-zinc-400">{"// 404"}</span>
-            <br />&#125;;
-          </pre>
+          {cardMode === "vibe" ? (
+            <pre className="overflow-hidden font-mono whitespace-pre-wrap leading-relaxed">
+              <span className="text-[#B5E635]">&gt; const</span> dev_mode = &#123;
+              <br />  vibe: <span className="text-[#FFDE59]">&apos;caffeinated™&apos;</span>,
+              <br />  bugs: <span className="text-[#FFDE59]">&apos;personality&apos;</span>,
+              <br />  tested: <span className="text-[#B5E635]">&apos;localhost:3000&apos;</span>,
+              <br />  deploy: <span className="text-[#FFDE59]">&apos;push --force 🚀&apos;</span>,
+              <br />  sleep: <span className="text-[#FFDE59]">null</span> <span className="text-zinc-200">{"// 404"}</span>
+              <br />&#125;;
+            </pre>
+          ) : (
+            <pre className="overflow-hidden font-mono whitespace-pre-wrap leading-relaxed">
+              &#123;
+              <br />  <span className="text-[#FFDE59]">&quot;agent&quot;</span>: <span className="text-[#B5E635]">&quot;react_loop_v1&quot;</span>,
+              <br />  <span className="text-[#FFDE59]">&quot;event&quot;</span>: <span className="text-white">&quot;429_rate_limit&quot;</span>,
+              <br />  <span className="text-[#FFDE59]">&quot;fallback&quot;</span>: <span className="text-[#B5E635]">&quot;groq → nim&quot;</span>,
+              <br />  <span className="text-[#FFDE59]">&quot;fixes&quot;</span>: <span className="text-white">41</span>,
+              <br />  <span className="text-[#FFDE59]">&quot;unverified&quot;</span>: <span className="text-[#B5E635]">&quot;0/10 PASS&quot;</span>
+              <br />&#125;
+            </pre>
+          )}
           {copiedCode && (
             <div className="absolute -top-3 right-4 bg-[#B5E635] text-black text-[9px] font-black px-2 py-0.5 border-[2px] border-black font-mono shadow-[2px_2px_0px_0px_#0D0D0D]">
-              COPIED! NO REFUNDS 💀
+              {cardMode === "vibe" ? "COPIED! NO REFUNDS 💀" : "TRACE COPIED ✓"}
             </div>
           )}
         </motion.div>
