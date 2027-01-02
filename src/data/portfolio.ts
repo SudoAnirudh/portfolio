@@ -402,7 +402,7 @@ export const portfolioData: PortfolioData = {
         "Selected for the Student Leadership Team at USAII Global AI Hackathon 2026, coordinating communications for 100+ participants"
     ],
     footer: {
-        copyright: "© 2026 Anirudh S · AI/ML Engineer | Generative AI & Agentic Systems"
+        copyright: "© 2027 Anirudh S · AI/ML Engineer | Generative AI & Agentic Systems"
     }
 };
 
