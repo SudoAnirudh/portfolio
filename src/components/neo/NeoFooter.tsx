@@ -20,7 +20,7 @@ export const NeoFooter: React.FC<NeoFooterProps> = ({ onOpenContact }) => {
 
       {/* Center: Copyright & Availability */}
       <div className="font-mono text-xs text-zinc-600 text-center font-medium">
-        © 2026 Anirudh S. All rights reserved. · Kozhikode, India
+        © {new Date().getFullYear()} Anirudh S. All rights reserved. · Kozhikode, India
       </div>
 
       {/* Right: Square Social Buttons */}
